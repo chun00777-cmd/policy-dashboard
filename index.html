@@ -1,0 +1,2234 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>保單價值管理｜每日淨值 1.15</title>
+<style>
+:root{--ink:#171717;--muted:#595959;--line:#dedede;--accent:#262626;--bg:#f2f2f2;--amber:#9b6414;--red:#b64042}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #737373;outline-offset:2px}header{padding:22px 5%;background:#171717;color:#fff;border-bottom:1px solid #383838;display:flex;justify-content:space-between;align-items:center;gap:20px}header strong{font-size:20px;letter-spacing:2px;color:#fff}header small{color:#d4d4d4}.notice{background:#f8f8f8;border:1px solid var(--line);padding:12px 18px;border-radius:10px;color:var(--muted);font-size:13px}.btn{border:1px solid var(--line);background:white;color:var(--ink);border-radius:8px;padding:9px 16px}.btn:disabled{opacity:.52;cursor:not-allowed}.btn.danger-outline{border-color:#e2b5b6;color:var(--red);background:#fff8f8}.primary{background:#262626;border-color:#262626;color:#fff;font-weight:600}h1{font-size:28px;letter-spacing:-.6px;margin:0}h2{font-size:18px;margin:0 0 16px}h3{font-size:15px;margin:0 0 12px}p{margin:8px 0}.sub{color:var(--muted);font-size:13px}.tabs{display:flex;gap:28px;border-bottom:1px solid var(--line);margin:22px 0}.tabs button{border:0;background:none;color:var(--muted);padding:10px 0 14px}.tabs button[aria-selected=true]{color:var(--accent);border-bottom:3px solid var(--accent);font-weight:700}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.card,.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:22px}.card .value{font-size:27px;font-weight:650;letter-spacing:-.8px;margin:8px 0}.eyebrow{font-size:12px;letter-spacing:1px;color:var(--muted)}.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:20px;margin-top:20px}.row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.badge{display:inline-block;border-radius:20px;background:#eeeeee;color:var(--accent);padding:4px 11px;font-size:12px}.badge.warn{background:#fff0d0;color:var(--amber)}.badge.danger{background:#fce8e8;color:var(--red)}.meter{height:14px;border-radius:10px;background:#eeeeee;margin:20px 0 8px;overflow:hidden}.meter span{display:block;height:100%;background:var(--accent);transition:width .2s}.big{font-size:42px;letter-spacing:-1px;font-weight:650}.pair{display:flex;justify-content:space-between;border-bottom:1px solid #eeeeee;padding:11px 0;gap:20px}.pair:last-child{border:0}label{display:block;font-size:12px;color:var(--muted)}input,select{display:block;width:100%;border:1px solid #d4d4d4;border-radius:7px;background:white;color:var(--ink);padding:9px 10px;margin-top:5px;min-width:0}input[type=file]{font-size:13px;padding:10px;border:1.5px dashed #a3a3a3;background:#fafafa;cursor:pointer}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.full{grid-column:1/-1}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:900px;font-size:13px}th{text-align:left;font-weight:500;color:var(--muted);background:#f7f7f7}td,th{padding:12px 9px;border-bottom:1px solid var(--line)}td input{min-width:90px;margin:0;padding:6px}td:first-child input{min-width:170px}td button{padding:6px 10px}.spacer{margin-top:20px}.error{padding:12px;color:var(--red);background:#fff0ef;border-radius:8px;margin:12px 0}.risk-note{border-left:3px solid #d1a447;padding:8px 12px;background:#fffaf0;margin-top:15px;font-size:13px}.formula{background:#f4f4f4;padding:12px;border-radius:8px;font-size:13px;margin:15px 0}.sources{font-size:12px;margin-top:20px;color:var(--muted)}a{color:var(--accent)}footer{margin:24px 0;color:var(--muted);font-size:12px}#photoPreview{max-width:100%;max-height:240px;object-fit:contain;margin-top:12px;border-radius:8px;border:1px solid var(--line)}.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:14px}.shot-card{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fafafa;display:flex;flex-direction:column;gap:8px}.shot-card img{width:100%;height:130px;object-fit:cover;border-radius:6px;border:1px solid var(--line);background:white}.shot-card .meta{font-size:12px;color:var(--muted)}#toast{font-size:13px;color:var(--accent)}.pending-card{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:12px;background:#fafafa}.pending-card table{min-width:0;width:100%;font-size:12px}.pending-card th,.pending-card td{padding:6px 5px;white-space:nowrap}.pending-card td input,.pending-card td select{min-width:68px;padding:5px 6px;font-size:12px}.pending-card td:first-child input{min-width:150px}.confirm-bar{position:sticky;bottom:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;padding:14px 16px;background:#f5f5f5;border:1px solid #d4d4d4;border-radius:12px;box-shadow:0 -4px 14px rgba(0,0,0,.07)}.confirm-actions{display:flex;gap:10px;flex-wrap:wrap}#confirmSummary{margin:0;font-size:13px;color:var(--ink)}#saveStatus{font-size:12px;max-width:240px}#saveStatus.warn{color:var(--amber)}[hidden]{display:none!important}@media(max-width:850px){.cards{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}header{padding:18px}.card{padding:16px}}@media(max-width:430px){.cards,.fields{grid-template-columns:1fr}.tabs{gap:20px}.card .value{font-size:29px}header small{display:none}.panel{padding:17px}.big{font-size:35px}}
+
+.date-control{display:grid;gap:5px;min-width:11rem}
+.date-trigger{text-align:left;width:100%}
+.date-dialog{box-sizing:border-box;width:min(22rem,calc(100vw - 2rem));max-height:calc(100vh - 2rem);border:1px solid #d4d4d4;border-radius:14px;padding:16px;background:#fff;color:inherit}
+.date-dialog::backdrop{background:#0005}
+.date-dialog h2{margin:0 0 12px;font-size:1.1rem}
+.date-month{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.date-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin:12px 0;text-align:center}
+.date-grid span{font-size:.85rem}
+.date-grid .btn{padding:6px 0;min-height:36px;justify-content:center}
+.date-grid [aria-pressed="true"]{background:#262626;color:white;border-color:#262626;font-weight:700}
+.date-grid [aria-current="date"]:not([aria-pressed="true"]){border-color:#262626;font-weight:700}
+.date-actions{display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap}
+.date-actions .btn{padding:7px 11px}
+.date-field{display:grid;gap:5px}
+.repayment-form{margin-bottom:12px}
+.transfer-list{display:grid;gap:10px;margin:12px 0}
+.transfer-jump{border-color:var(--accent);font-weight:700;text-decoration:none}
+.transfer-jump:hover{background:#f2f2f2}
+#fundTransfer{scroll-margin-top:16px}
+.transfer-item{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fafafa;min-width:0}
+.transfer-item label.transfer-select{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:14px;font-weight:650;overflow-wrap:anywhere}
+.transfer-select input{width:1.1rem;height:1.1rem;margin:0;flex:none;accent-color:var(--accent)}
+.transfer-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,6rem),1fr));gap:6px 14px;margin:8px 0 0}
+.transfer-metrics dt{color:var(--muted);font-size:12px}
+.transfer-metrics dd{margin:0;font-weight:650;overflow-wrap:anywhere}
+.transfer-in-fields{display:grid;gap:14px;margin-top:12px}
+.transfer-in-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:12px 15px;align-items:start}
+.transfer-in-row > *{min-width:0;overflow-wrap:anywhere}
+.transfer-in-identity{grid-template-columns:minmax(0,1fr) minmax(0,3fr)}
+.transfer-in-fields .date-control{min-width:0;margin-top:5px}
+.transfer-in-fields .date-trigger{min-width:0;padding-inline:10px}
+.transfer-in-fields .transfer-fx-pair{display:block;font-size:11px}
+.transfer-in-label{font-size:12px;color:var(--muted)}
+@container (max-width:420px){.transfer-in-identity{grid-template-columns:1fr}}
+.transfer-item output{display:block;font-weight:700;margin-top:5px}
+.transfer-summary{background:#f4f4f4;border-radius:8px;padding:10px 14px;margin:12px 0}
+.transfer-summary output{font-weight:750;overflow-wrap:anywhere}
+.transfer-fields{grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));align-items:start}
+#transferOutCurrencies{font-weight:700;overflow-wrap:anywhere}
+#transferInActual[readonly]{background:#f4f4f4}
+#repaymentStatus:empty{display:none}
+@media(max-width:560px){.date-control{min-width:0}}
+.performance-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.performance-cards .card{min-width:0;overflow-wrap:anywhere}
+.performance-hero{grid-column:span 2;display:grid;align-content:center;text-align:center;min-height:230px;border:2px solid currentColor}
+.account-value-card{background:#fff}
+.maintenance-card[data-level="low"]{color:#176441;background:#fff}
+.maintenance-card[data-level="medium"]{color:#80551d;background:#fff}
+.maintenance-card[data-level="high"]{color:#a62333;background:#fff}
+.performance-hero .value{font-size:clamp(3.6rem,10.5vw,7.2rem);font-weight:900;line-height:1.1;letter-spacing:-.055em;color:inherit;font-variant-numeric:tabular-nums}
+.performance-hero .eyebrow{font-weight:800;color:inherit}
+.performance-secondary{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(11.25rem,1fr));gap:12px;overflow-x:auto}
+.performance-secondary .card{display:grid;align-content:start;gap:6px}
+.performance-secondary .value{font-size:clamp(1.125rem,2.2vw,1.625rem);font-weight:750;line-height:1.25;letter-spacing:-.035em;font-variant-numeric:tabular-nums;margin:0}
+.performance-secondary .eyebrow{font-weight:700}
+.performance-secondary .sub{font-size:.8125rem}
+.performance-secondary .loan-line{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.draft-totals{margin-top:12px;padding:12px;background:var(--bg);border-radius:10px;display:flex;align-items:end;flex-wrap:wrap;gap:16px}
+.draft-totals output{font-size:1.3rem;font-weight:800}
+#pendingTitle,#performanceCards{scroll-margin-top:1rem}
+@media(max-width:700px){.performance-hero{grid-column:1/-1;min-height:165px}.performance-hero .value{font-size:clamp(2.4rem,12vw,5rem)}}
+@media(min-width:701px) and (max-width:1199px){.performance-hero .value{font-size:clamp(3.6rem,8.8vw,7.2rem)}}
+.account-value-card{min-width:0;grid-template-columns:minmax(0,1fr)}
+#accountValue{white-space:nowrap;overflow-wrap:normal}
+
+.workbench {
+  display: grid;
+  grid-template-columns: 17rem minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  max-width: 1560px;
+  margin: 24px auto;
+  padding: 0 24px;
+}
+.workbench-sidebar {
+  position: sticky;
+  top: 16px;
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  padding: 18px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 6px 18px #00000008;
+}
+.workbench-sidebar h2 { margin: 0; }
+.workbench-sidebar label { font-weight: 700; min-width: 0; }
+.workbench-sidebar select { font-size: .875rem; font-weight: 500; }
+#customerSelect {
+  padding: 4px;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  background: #fafafa;
+}
+#customerSelect option { padding: 6px 8px; border-radius: 4px; }
+#customerSelect option:checked { background: #262626; color: #fff; }
+#clientSelect { text-overflow: ellipsis; }
+.sidebar-actions { display: grid; gap: 8px; padding-top: 16px; border-top: 1px solid var(--line); }
+.sidebar-actions .btn { text-align: left; padding-inline: 12px; }
+.sidebar-actions .btn:hover { background: #f1f1f1; }
+.sidebar-actions .primary:hover { background: #414141; }
+.sidebar-actions .update-all {
+  display: flex; align-items: center; gap: 8px; min-height: 50px;
+  border: 1px solid #181818; background: #181818; color: #fff;
+  font-size: 1rem; font-weight: 800; box-shadow: 0 3px 8px #0002;
+}
+.sidebar-actions .update-all:hover { background: #393939; }
+.sidebar-actions .update-all:focus-visible { outline: 2px solid #555; outline-offset: 3px; }
+.sidebar-actions .update-all:disabled { cursor: wait; opacity: .75; box-shadow: none; }
+#updateAllStatus { min-width: 0; overflow-wrap: anywhere; }
+#updateAllStatus:empty { display: none; }
+.sidebar-actions .btn:active { transform: translateY(1px); }
+.workbench-heading { margin: 20px 0 0; }
+.wrap { min-width: 0; container-type: inline-size; }
+@container (max-width: 610px) {
+  .performance-hero { grid-column: 1/-1; min-height: 165px; }
+  .performance-hero .value { font-size: clamp(2.4rem, 12cqw, 5rem); }
+}
+.tabs { overflow-x: auto; }
+.tabs button { flex: 0 0 auto; }
+@media (max-width: 760px) {
+  .workbench { grid-template-columns: minmax(0, 1fr); gap: 16px; margin: 16px auto; padding: 0 16px; }
+  .workbench-sidebar { position: static; max-height: none; }
+}
+</style></head><body>
+<header><strong>保單價值管理 1.15</strong><small>客戶帳戶 · 貸款 · 風險觀察</small></header>
+<div class="workbench">
+<aside class="workbench-sidebar" aria-labelledby="workbenchTitle">
+  <h2 id="workbenchTitle">保單工作台</h2>
+  <label for="customerSelect">選擇客戶
+    <select id="customerSelect" size="6"></select>
+  </label>
+  <label for="clientSelect">名下保單
+    <select id="clientSelect"></select>
+  </label>
+  <div class="sidebar-actions">
+    <button class="btn update-all" id="updateAllPolicies" type="button" aria-describedby="updateAllStatus" disabled>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.2 8a7 7 0 0 1 11.6-1L20 12M4 12l2.2 5a7 7 0 0 0 11.6-1"/></svg>
+      <span id="updateAllLabel">一鍵更新所有保單</span>
+    </button>
+    <span class="sub" id="updateAllStatus" role="status"></span>
+    <button class="btn primary" id="openUploadBtn">批次上傳圖片自動填入</button>
+    <button class="btn" id="addPolicyForClient">＋ 同客戶新增保單</button>
+    <button class="btn" id="addClient">＋ 新增客戶</button>
+    <button class="btn" id="saveBtn">儲存變更</button>
+  </div>
+  <span class="sub" id="saveStatus" role="status">尚未載入存檔</span>
+</aside>
+<main class="wrap">
+<div class="notice">每日淨值版｜境外週一至週五 10:00、境內週一至週五 18:00（台北時間）檢查更新。支援一次上傳多張保單截圖自動辨識填入；主頁重算採每日參考匯率。</div>
+<h1 class="workbench-heading">保單總覽</h1>
+<datalist id="customerList"></datalist>
+<nav class="tabs" aria-label="後台功能"><button data-tab="overview" aria-selected="true">主頁</button><button data-tab="holdings" aria-selected="false">基金與資料（圖片匯入）</button><button data-tab="loans" aria-selected="false">貸款與門檻</button><button data-tab="simulation" aria-selected="false">保單價值模擬</button></nav>
+<div id="errors" class="error" role="alert" hidden></div>
+<section id="overview">
+<div class="performance-cards" id="performanceCards" aria-label="保單績效">
+<div class="card performance-hero account-value-card"><div class="eyebrow">保單帳戶估算現值 <span id="overviewCurrency"></span></div><div class="value" id="accountValue">—</div><div class="sub" id="initialSummary">—</div></div>
+<div class="card performance-hero maintenance-card" id="maintenanceCard"><div class="eyebrow">維持率</div><div class="value" id="overviewRatio">—</div><div class="sub">未償本息 ÷ 保單帳戶估算現值</div></div>
+<div class="performance-secondary" aria-label="其他績效與借款指標" tabindex="0">
+<div class="card"><div class="eyebrow">保單績效（不含息）</div><div class="value" id="performanceWithout">—</div><div class="sub" id="gainWithout">—</div></div>
+<div class="card"><div class="eyebrow">保單績效（含息）</div><div class="value" id="performanceWith">—</div><div class="sub" id="gainWith">—</div></div>
+<div class="card"><div class="eyebrow">保單配息收益</div><div class="value" id="overviewDistributions">—</div><div class="sub" id="distributionRate">—</div></div>
+<div class="card"><div class="eyebrow">未償保單貸款 <span id="loanCurrency"></span></div><div class="loan-line"><span class="sub">本金</span><strong class="value" id="overviewPrincipal">—</strong></div><div class="loan-line"><span class="sub">利息</span><strong class="value" id="overviewInterest">—</strong></div></div>
+</div>
+</div>
+<article class="panel" id="customerPoliciesPanel" style="margin-bottom:20px"><div class="row"><h2 id="customerPoliciesTitle">客戶名下保單一覽</h2><div class="row" style="gap:8px"><span class="badge" id="customerPoliciesCount">1 張保單</span><button class="btn" id="overviewAddPolicyBtn">＋ 新增此客戶保單</button></div></div><p id="customerPoliciesSummary" class="sub"></p><div class="table-wrap"><table style="min-width:680px"><thead><tr><th>保單號碼</th><th>保單商品名稱／保險公司</th><th>幣別</th><th>帳戶估算現值</th><th>未償借款本息</th><th>維持率</th><th>狀態</th><th>操作</th></tr></thead><tbody id="customerPolicyRows"></tbody></table></div></article>
+<article class="panel" style="margin-bottom:20px"><div class="row"><h2>每日淨值更新（目前檢視保單）</h2><div class="row" style="gap:8px"><button class="btn primary" id="toggleValuationBtn">🔄 切換估值依據</button><button class="btn" id="reloadFeed">立即更新淨值</button></div></div><p id="updateSummary" class="sub">尚未抓取</p><div class="table-wrap"><table style="min-width:650px"><thead><tr><th>基金代號</th><th>基金名稱</th><th>平均淨值</th><th>最新公開淨值</th><th>公開淨值日期</th><th>來源</th><th>目前報酬率</th><th>目前採用狀態</th></tr></thead><tbody id="feedRows"></tbody></table></div><p class="sub">平均淨值採基金原幣的每單位買入成本，多次買入時採持倉中的平均成本。基金報酬率＝（目前持倉現值－剩餘本金）÷ 剩餘本金，含匯率影響，未計入已領配息。公開淨值依基金公司公告。國定假日或來源無新值時保留原日期。可按右上角按鈕一鍵在「照片原始現值」與「最新公開淨值重算」之間切換。</p><p id="feedErrors" class="risk-note" hidden></p></article>
+<div class="grid"><article class="panel"><div class="row"><h2>維持率觀察</h2><span id="riskBadge" class="badge">—</span></div><div class="big" id="ratio">—</div><div class="sub">借款本息占帳戶現值比例；數值愈高，風險愈高。</div><div class="meter"><span id="riskBar"></span></div><div class="row sub"><span id="notifyLabel">—</span><span id="redeemLabel">—</span></div><div class="pair"><span>到通知門檻的帳戶跌幅空間</span><strong id="buffer">—</strong></div><div class="pair"><span>通知門檻對應帳戶價值</span><strong id="thresholdValue">—</strong></div><div class="risk-note" id="riskText">—</div></article><article class="panel"><h2>利息與借款空間</h2><div class="pair"><span>未償借款本息合計</span><strong id="debt">—</strong></div><div class="pair"><span>扣除本息後估算淨值</span><strong id="net">—</strong></div><div class="pair"><span>每日估算利息</span><strong id="daily">—</strong></div><div class="pair"><span>本段計息天數</span><strong id="days">—</strong></div><div class="pair"><span>累積未付利息</span><strong id="interest">—</strong></div><div class="pair"><span>依設定成數估算借款上限</span><strong id="limit">—</strong></div><div class="pair"><span>估算剩餘借款空間</span><strong id="available">—</strong></div><p class="sub">剩餘空間暫以「設定成數×現值－未償本息」計算；核貸額度仍依實際保單條款。</p></article></div>
+<article class="panel spacer"><h2>基金配置與照片對帳</h2><div class="table-wrap"><table style="min-width:650px"><thead><tr><th>基金</th><th>持有單位</th><th>原幣淨值</th><th>換算後淨值</th><th>估值匯率</th><th>帳戶價值</th><th>比重</th></tr></thead><tbody id="summaryRows"></tbody></table></div><p class="sub" id="reconciliation"></p></article><article class="panel spacer"><div class="row"><h2>資料完整性</h2><span id="dataBadge" class="badge warn">照片快照</span></div><p class="sub" id="marketFxStatus"></p><p id="freshness"></p><p class="sub">基金淨值有公告延遲，例假日可能沿用最近公告值。正式版需顯示來源、淨值日期及匯率日期，不能把抓取日期當成淨值日期。</p></article>
+</section>
+<section id="holdings" hidden>
+<article class="panel" id="uploadPanel"><div class="row"><h2>圖片上傳自動填入（支援一次選取多張圖片）</h2><span class="badge" id="ocrBadge">本機 Vision 辨識就緒</span></div><p class="sub">每次處理一位客戶的一張保單。可一次選取該保單的多張截圖，辨識結果會合併到同一份持倉預覽，再確認儲存。</p><div class="fields"><label>匯入方式<select id="importMode"><option value="new">新增一張保單</option><option value="new_for_customer">新增一張保單至目前客戶</option><option value="current">更新目前這張保單</option></select></label><label>選擇保單圖片（可多選，也可按 ⌘V／Ctrl+V 貼上）<input type="file" id="photo" accept="image/*" multiple></label></div><p id="photoStatus" class="sub"></p><img id="photoPreview" hidden alt="最近上傳的保單持倉照片"><div id="photoGallery" class="gallery"></div><div id="pendingPreview" hidden><div class="row" style="margin-top:20px"><h3 style="margin:0" tabindex="-1" id="pendingTitle">基金編輯與確認</h3><span class="badge warn">尚未寫入</span></div><p class="sub">請核對客戶、保單號碼、貸款與各檔基金數字；確認無誤後按下方「✓ 確定新增此保單」。</p><div id="pendingList"></div></div><div class="confirm-bar" id="confirmBar"><p id="confirmSummary">請選擇同一張保單的圖片。</p><div class="confirm-actions"><button class="btn" id="cancelImport" hidden>取消匯入</button><button class="btn primary" id="confirmImport" disabled>✓ 確定新增此保單</button></div></div></article>
+<article class="panel spacer"><div class="row"><h2>保單基本資料</h2><div class="row" style="gap:8px"><button class="btn primary" id="saveHoldingsBtn">💾 儲存保單修改</button><button class="btn danger-outline" id="deletePolicyBtn" hidden>🗑 刪除此保單</button><button class="btn danger-outline" id="confirmDeleteBtn" hidden>確認刪除？</button><button class="btn" id="cancelDeleteBtn" hidden>取消</button></div></div><div class="fields"><label class="full">估值依據<select id="valuationMode"><option value="live">最近取得的公開淨值</option><option value="statement">回看照片原始持倉與現值</option><option value="calculated">依單位數、淨值與匯率重新估算</option></select></label><label>客戶姓名／代號（同名稱會歸入同一客戶下拉選單）<input id="client" list="customerList" maxlength="60" placeholder="例如 示範客戶 A"></label><label>保單號碼<input id="policyNo" maxlength="40" placeholder="例如 DEMO-0001"></label><label class="full">保單商品名稱<input id="product" maxlength="120"></label><label>保險公司<select id="insurer"><option>新光人壽</option><option>凱基人壽</option><option>安聯人壽</option><option>原台新人壽商品（承接公司待核對）</option><option>其他</option></select></label><label>帳戶與貸款共同計價幣別<select id="currency"><option value="TWD">新臺幣 TWD</option><option value="USD">美元 USD</option></select></label><label>累計現金給付／已領配息<input id="distributions" type="number" min="0" step="any"></label><label>其他帳戶餘額<input id="cash" type="number" min="0" step="any"></label><div class="date-field">其他餘額估值日期<input id="cashDate" type="hidden" data-date-label="其他餘額估值日期"></div></div><p class="sub">回看照片會還原照片中的持倉；手動修改會自動儲存到本機，亦可隨時點擊「💾 儲存保單修改」立即寫入存檔。將多張保單的「客戶姓名／代號」設為相同名稱，即可於工作台的客戶清單歸類並下拉切換。</p></article>
+<article class="panel spacer"><div class="row"><h2>基金持倉</h2><div class="row" style="gap:8px"><button class="btn" id="addFund">＋ 新增基金</button><a class="btn transfer-jump" href="#fundTransfer">基金轉換 ↓</a><button class="btn primary" id="saveFundsBtn">💾 儲存持倉修改</button></div></div><p class="sub">匯率＝每 1 單位基金幣別可換成多少保單幣別；同幣別填 1。剩餘本金以持有單位、成本淨值與成本匯率估算，可按保單明細手動覆寫。</p><div class="fields">
+<label>保單初始投入總金額 <span id="capitalCurrency"></span><input id="initialInvestment" type="number" min="0" step="any" placeholder="輸入最初實際投入金額"></label>
+<div class="date-field">初始投入日期<input id="initialInvestmentDate" type="hidden" data-date-label="初始投入日期"></div>
+<div><strong>保單累計損益 <output id="policyProfit">—</output></strong><div class="sub" id="policyProfitNote"></div></div>
+<div><strong>待轉入金額 <output id="pendingTransferValue">—</output></strong></div>
+<div><strong>已登錄轉換的已實現損益 <output id="transferGain">—</output></strong></div>
+</div><details class="spacer"><summary>加碼、提款與現金配息</summary>
+<p class="sub">只記錄進出保單的款項。既有「累計現金配息」會一併計入，請避免重複登記。仍留在保單內的金額依帳戶現值計算。</p>
+<form id="capitalFlowForm" class="fields">
+<label>款項類型<select id="capitalFlowType"><option value="contribution">加碼</option><option value="withdrawal">提款</option><option value="distribution">已領現金配息</option></select></label>
+<label>實際金額（保單幣別）<input id="capitalFlowAmount" type="number" min="0" step="any" required></label>
+<div id="capitalFlowDate"></div>
+<div><button type="submit" class="btn">新增款項</button></div>
+</form><ul id="capitalFlowList"></ul><p id="capitalFlowStatus" role="status"></p>
+</details><div class="table-wrap"><table><thead><tr><th>基金名稱／代碼</th><th>基金幣別</th><th>持有單位</th><th>成本淨值</th><th>成本匯率</th><th>剩餘本金（可修改）</th><th>最新淨值</th><th>淨值日期</th><th>估值匯率</th><th>匯率日期</th><th>操作</th></tr></thead><tbody id="fundRows"></tbody></table></div></article>
+<article class="panel spacer" id="fundTransfer" tabindex="-1" aria-labelledby="fundTransferTitle">
+<h2 id="fundTransferTitle">基金轉換</h2>
+<p class="sub">勾選要全數轉出的持倉，並依保險公司的成交明細填入轉入基金。此處只登錄後台持倉。</p>
+<form id="fundTransferForm">
+<h3>轉出基金</h3>
+<div id="transferOutRows" class="transfer-list"></div>
+<p class="transfer-summary">估算總轉出金額 <output id="transferOutTotal" aria-live="polite">—</output></p>
+<div class="fields transfer-fields">
+<label>實際轉出總金額 <span id="transferSettlementCurrency"></span><input id="transferActual" type="number" min="0.01" step="0.01" placeholder="留空採用估算金額"></label>
+<div class="date-field"><span>標的轉出幣別</span><output id="transferOutCurrencies" aria-live="polite">—</output></div>
+<div id="fundTransferDate" class="date-field">轉出日期</div>
+<label id="transferPolicyFxField" hidden>入帳換算匯率 <span id="transferPolicyFxPair"></span><input id="transferPolicyFx" type="number" min="0" step="any" inputmode="decimal" aria-describedby="transferPolicyFxNote"><span class="sub" id="transferPolicyFxNote"></span></label>
+</div>
+<div class="row spacer"><h3>轉入基金</h3><button type="button" class="btn" id="addTransferIn">＋ 新增轉入基金</button></div>
+<div id="transferInRows" class="transfer-list"></div>
+<datalist id="transferCurrencies"></datalist>
+<div class="fields">
+<label>實際轉入金額帶入方式<select id="transferInMode"><option value="auto">自動帶入</option><option value="manual">手寫填入</option></select></label>
+<label>實際轉入總金額 <span id="transferIncomingCurrency"></span><input id="transferInActual" type="number" min="0.01" step="0.01" inputmode="decimal" readonly></label>
+</div>
+<p class="transfer-summary">總轉入現值 <output id="transferInTotal" aria-live="polite">—</output>　｜　轉出與轉入差額 <output id="transferDifference" aria-live="polite">—</output></p>
+<p class="sub">轉入現值＝淨值 × 股數 × 成交匯率，用於核對轉入金額。轉入日參考匯率用於換算保單持倉。手填轉入總額時，入帳成本按各筆轉入現值比例分配。<a href="https://frankfurter.dev/" target="_blank" rel="noopener">參考匯率來源</a></p>
+<button type="submit" class="btn primary" id="saveFundTransfer">確認並儲存基金轉換</button>
+<p id="fundTransferStatus" role="status"></p>
+</form>
+<details class="spacer" id="fundTransferHistory" hidden><summary>已登錄基金轉換</summary><ul id="fundTransferRecords"></ul></details>
+</article>
+</section>
+<section id="loans" hidden><div class="grid"><article class="panel"><div class="row"><h2>貸款計息</h2><button class="btn primary" id="saveLoansBtn">💾 儲存貸款設定</button></div><div class="fields"><label>計息起日的貸款本金<input id="principal" type="number" min="0" step="any"></label><label>年利率（%，可自行填寫）<input id="apr" type="number" min="0" max="100" step="any"></label><div class="date-field">本段計息起日<input id="start" type="hidden" data-date-label="本段計息起日"></div><div class="date-field">計算截止日（不含當日）<input id="asOf" type="hidden" data-date-label="計算截止日（不含當日）"></div><label class="full">當前累計未償利息<input id="currentInterest" type="number" min="0" step="any" placeholder="留空依還款與年利率試算" aria-describedby="interestBasis"><span class="sub" id="interestBasis"></span></label></div><div class="formula">每日利息＝未償本金 × 年利率 ÷ 100 ÷ 365<br>填入的未償利息直接採用於填寫當時的計算截止日。往後試算只計入基準日之後新增的利息及尚未反映的還款。</div><p class="sub">無貸款時可將本金填 0。依還款日期分段計算單利，計息含起日、不含截止日。還款當日起按沖減後的本金計息。</p></article><article class="panel"><h2>每張保單的風險設定</h2><div class="fields"><label>借款上限成數（%）<input id="cap" type="number" min="0" max="100" step="any"></label><label>通知門檻（%）<input id="warning" type="number" min="0.01" max="100" step="any"></label><label>扣抵風險門檻（%）<input id="liquidation" type="number" min="0.01" max="100" step="any"></label><label>條款核對狀態<select id="verified"><option value="no">待核對實際商品條款</option><option value="yes">已由使用者核對</option></select></label></div><div class="formula">維持率＝（未償本金＋未付利息）÷ 保單帳戶現值 × 100%</div><div class="risk-note">請按保單商品條款設定借款上限、通知及扣抵門檻。原型在「達到」門檻時先行提醒；正式條款的「超過」、通知日及還款期限需另行核對。達扣抵風險門檻不代表已立即清算。</div></article></div>
+<article class="panel spacer">
+<h2>保單還款</h2>
+<p class="sub">試算按還款日先抵利息，剩餘金額再沖減本金。截止日當天的還款會納入，當天利息不計。</p>
+<form id="repaymentForm" class="fields repayment-form">
+<label>實際還款金額 <span id="repaymentCurrency"></span><input id="repaymentAmount" type="number" min="0.01" step="0.01" required></label>
+<div class="date-field">還款日期<input id="repaymentDate" type="hidden" data-date-label="還款日期"></div>
+<div class="full"><button type="submit" class="btn primary">新增並儲存還款</button></div>
+</form>
+<p id="repaymentStatus" role="status"></p>
+<div class="formula">截止日剩餘本金 <strong id="remainingPrincipal">—</strong><br>
+截止日未付利息 <strong id="remainingInterest">—</strong><br>
+最終顯示金額（剩餘本金－未付利息） <strong id="finalRepaymentAmount">—</strong></div>
+<p id="emptyRepayments" class="sub">尚無還款紀錄。</p>
+<div id="repaymentTable" class="table-wrap" hidden><table>
+<thead><tr><th>還款日期</th><th>還款金額</th><th>抵扣利息</th><th>沖減本金</th><th>狀態</th></tr></thead>
+<tbody id="repaymentRows"></tbody>
+</table></div>
+</article>
+<article class="panel spacer"><h2>已查證的條款差異</h2><p>新光公開說明列有 80% 通知、90% 再通知及還款期限；凱基部分商品批註條款則為 30% 借款上限、70% 通知、85% 再通知，適用商品限定於條款附表。因此每張保單需獨立設定。</p><div class="sources"><a href="https://www.skl.com.tw/19d05eb014.html?tabId=9fcde3b15fdc" target="_blank" rel="noopener">新光人壽：保單借款</a> · <a href="https://www.kgilife.com.tw/zh-tw/-/media/files/kgil/product-overview/personal/investment/clause/ilpc/plrule_g.pdf" target="_blank" rel="noopener">凱基人壽：投資型保單借款批註條款</a></div></article></section>
+<section id="simulation" class="panel pv-sim" style="--pv-h3-size:15px" hidden></section>
+<footer>每日更新由 OpenBot 例行工作執行；電腦與 OpenBot 需可執行。修改會自動儲存到本機（policies.json），重新整理不會消失；尚未建立登入與多人權限。<span id="toast" role="status"></span></footer></main>
+</div>
+<script id="daily-feed" type="application/json">{"version":1,"quotes":[{"code":"AB031","name":"聯博－美國成長基金 AP（總報酬月配）級別美元","currency":"USD","nav_date":"2026-11-25","nav":64.92,"source":"MoneyDJ","source_id":"albt8","source_url":"https://www.moneydj.com/funddj/yp/yp011001.djhtm?a=albt8","fetched_at":"2026-11-26T21:50:27+08:00"},{"code":"AZ006","name":"安聯台灣科技基金","currency":"TWD","nav_date":"2026-11-27","nav":549.24,"source":"投信投顧公會","source_id":"T3604Y","source_url":"https://www.sitca.org.tw/ROC/Industry/IN2106.aspx?pid=IN2213_02","fetched_at":"2026-11-27T18:00:13+08:00"},{"code":"FH002","name":"復華全球物聯網科技基金－新臺幣","currency":"TWD","nav_date":"2026-11-25","nav":52.24,"source":"投信投顧公會","source_id":"T2294A","source_url":"https://www.sitca.org.tw/ROC/Industry/IN2106.aspx?pid=IN2213_02","fetched_at":"2026-11-27T18:00:13+08:00"},{"code":"FH004","name":"復華亞太神龍科技基金－新臺幣","currency":"TWD","nav_date":"2026-11-25","nav":32.33,"source":"投信投顧公會","source_id":"T2298A","source_url":"https://www.sitca.org.tw/ROC/Industry/IN2106.aspx?pid=IN2213_02","fetched_at":"2026-11-27T18:00:13+08:00"},{"code":"JF048","name":"摩根南韓基金－摩根南韓（美元）（累計）","currency":"USD","nav_date":"2026-11-25","nav":125.13,"source":"MoneyDJ","source_id":"jfz11","source_url":"https://www.moneydj.com/funddj/yp/yp011001.djhtm?a=jfz11","fetched_at":"2026-11-26T21:50:27+08:00"},{"code":"NZ001","name":"野村優質基金－累積類型新臺幣計價","currency":"TWD","nav_date":"2026-11-27","nav":347.56,"source":"投信投顧公會","source_id":"T3201Y","source_url":"https://www.sitca.org.tw/ROC/Industry/IN2106.aspx?pid=IN2213_02","fetched_at":"2026-11-27T18:00:13+08:00"},{"code":"NZ011","name":"野村中小基金－累積類型","currency":"TWD","nav_date":"2026-11-27","nav":434.75,"source":"投信投顧公會","source_id":"T3207Y","source_url":"https://www.sitca.org.tw/ROC/Industry/IN2106.aspx?pid=IN2213_02","fetched_at":"2026-11-27T18:00:13+08:00"},{"code":"TF6S","name":"聯博－美國成長基金 AP（總報酬月配）級別美元","currency":"USD","nav_date":"2026-11-25","nav":64.92,"source":"MoneyDJ","source_id":"albt8","source_url":"https://www.moneydj.com/funddj/yp/yp011001.djhtm?a=albt8","fetched_at":"2026-11-26T21:50:27+08:00"},{"code":"TFCN","name":"景順潛力基金累積型新台幣","currency":"TWD","nav_date":"2026-11-27","nav":133.22,"source":"投信投顧公會","source_id":"T0601Y","source_url":"https://www.sitca.org.tw/ROC/Industry/IN2106.aspx?pid=IN2213_02","fetched_at":"2026-11-27T18:00:13+08:00"},{"code":"TFD8","name":"瀚亞美國高科技基金A類型-新臺幣","currency":"TWD","nav_date":"2026-11-25","nav":107.62,"source":"MoneyDJ","source_id":"ACCP16","source_url":"https://www.moneydj.com/funddj/ya/yp010000.djhtm?a=ACCP16","fetched_at":"2026-11-27T18:00:13+08:00"},{"code":"TFGQ","name":"野村中小基金－累積類型","currency":"TWD","nav_date":"2026-11-27","nav":434.75,"source":"投信投顧公會","source_id":"T3207Y","source_url":"https://www.sitca.org.tw/ROC/Industry/IN2106.aspx?pid=IN2213_02","fetched_at":"2026-11-27T18:00:13+08:00"},{"code":"TFMS","name":"施羅德台灣樂活中小基金-A類型","currency":"TWD","nav_date":"2026-11-27","nav":144.99,"source":"投信投顧公會","source_id":"T4209Y","source_url":"https://www.sitca.org.tw/ROC/Industry/IN2106.aspx?pid=IN2213_02","fetched_at":"2026-11-27T18:00:13+08:00"},{"code":"TFU6","name":"聯博－美國成長基金 AP（總報酬月配）級別美元","currency":"USD","nav_date":"2026-11-25","nav":64.92,"source":"MoneyDJ","source_id":"albt8","source_url":"https://www.moneydj.com/funddj/yp/yp011001.djhtm?a=albt8","fetched_at":"2026-11-26T21:50:27+08:00"},{"code":"UP003","name":"統一奔騰基金","currency":"TWD","nav_date":"2026-11-27","nav":554.17,"source":"投信投顧公會","source_id":"T0910Y","source_url":"https://www.sitca.org.tw/ROC/Industry/IN2106.aspx?pid=IN2213_02","fetched_at":"2026-11-27T18:00:13+08:00"},{"code":"USDEQ4020","name":"貝萊德全球智慧數據股票入息基金A6美元（穩定配息）","currency":"USD","nav_date":"2026-11-25","nav":9.35,"source":"MoneyDJ","source_id":"shzt9","source_url":"https://www.moneydj.com/funddj/yp/yp011001.djhtm?a=shzt9","fetched_at":"2026-11-26T21:50:27+08:00"},{"code":"USDEQ5220","name":"安聯收益成長基金-AMg7月收總收益類股（美元）","currency":"USD","nav_date":"2026-11-25","nav":7.8538,"source":"MoneyDJ","source_id":"tlzf9","source_url":"https://www.moneydj.com/funddj/yp/yp011001.djhtm?a=tlzf9","fetched_at":"2026-11-26T21:50:27+08:00"},{"code":"USDEQ6330","name":"聯博－美國成長基金 AP（總報酬月配）級別美元","currency":"USD","nav_date":"2026-11-25","nav":64.92,"source":"MoneyDJ","source_id":"albt8","source_url":"https://www.moneydj.com/funddj/yp/yp011001.djhtm?a=albt8","fetched_at":"2026-11-27T18:49:17+08:00"}],"runs":{"domestic":{"attempted_at":"2026-11-27T18:00:13+08:00","errors":[],"received":10},"offshore":{"attempted_at":"2026-11-26T21:50:27+08:00","errors":[],"received":6}},"last_attempt":"2026-11-27T18:00:13+08:00"}</script>
+<script src="policy-simulator.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const clone=x=>JSON.parse(JSON.stringify(x));
+const todayIso=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const example=()=>({policyNo:'',client:'示範客戶 A',product:'示範投資型保單（非實際商品）',insurer:'新光人壽',currency:'TWD',cash:0,cashDate:'2026-11-18',principal:700000,apr:3.8,start:'2026-10-19',asOf:todayIso(),openingInterest:0,cap:60,warning:80,liquidation:90,verified:'no',distributions:0,valuationMode:'calculated',funds:[{name:'示範基金 A（非真實基金）',ccy:'USD',units:3000,cost:12,costFx:31,nav:12.5,navDate:'2026-11-18',fx:32,fxDate:'2026-11-18'}]});
+function imported(){return {...example(),policyNo:'DEMO-0001'};}
+let dailyFeed=JSON.parse(document.getElementById('daily-feed')?.textContent||'{}');
+let policies=[imported()],selected=0,pendingImport=null;
+const STORAGE_KEY='policy-dashboard-state-v1';
+let saveTimer=null,saveInFlight=null,saveQueued=null,dirty=false;
+let photoBusy=false,importSaving=false;
+function cleanCustomerName(s){
+  const raw=String(s||'').trim();
+  const cleaned=raw.replace(/\s*[／/]\s*保單末五碼\s*[A-Za-z0-9]+.*$/,'').trim();
+  return cleaned||raw||'未命名客戶';
+}
+function customerKey(p){return cleanCustomerName(p&&p.client);}
+function policyOptionLabel(p,orderInCustomer){
+  const no=String(p.policyNo||'').trim();
+  const noText=no?(no.length>5?`${no}（末五碼 ${no.slice(-5)}）`:`保單 ${no}`):'未填保單號';
+  const prod=String(p.product||'未命名商品').trim();
+  return `第 ${orderInCustomer} 張｜${noText}｜${prod}（${p.currency||'TWD'}）`;
+}
+function setSaveStatus(text,warn){const el=$('saveStatus');if(!el)return;el.textContent=text;el.classList.toggle('warn',!!warn);}
+function normalizeFundRow(rawF,asOf){
+  const f={name:'',ccy:'TWD',units:0,cost:0,costFx:1,nav:0,navDate:asOf,fx:1,fxDate:asOf,...(rawF||{})};
+  f.name=String(f.name||'').replace(/^EH002\b/,'FH002').replace(/累積頻型/g,'累積類型').replace(/證劵/g,'證券').replace(/统—奔腾|統－奔騰/g,'統一奔騰').replace(/(?<=基金)[一—]/g,'－');
+  if(['allianz','kgi-transfer','kgi-holdings','transfer'].includes(f.sourceFormat))return f;
+  const u=Number(f.units)||0,cNav=Number(f.cost)||0,cFx=Number(f.costFx)||1,n=Number(f.nav)||0,fx=Number(f.fx)||1;
+  let rep=Number.isFinite(Number(f.reported))?Number(f.reported):undefined;
+  let repCost=Number.isFinite(Number(f.reportedCost))?Number(f.reportedCost):undefined;
+  const close=(est,target)=>target>0&&Math.abs(est-target)<=Math.max(15,target*0.015);
+  if(rep>0&&u>0&&fx>0&&n>0&&!close(u*n*fx,rep)){
+    if(close(u*(n/10000)*fx,rep))f.nav=Number((n/10000).toFixed(4));
+  }else if(n>=10000&&cNav>0&&cNav<5000&&(n/10000)/cNav>=0.2&&(n/10000)/cNav<=5){
+    f.nav=Number((n/10000).toFixed(4));
+  }
+  if(repCost>0&&u>0&&cFx>0&&cNav>0&&!close(u*cNav*cFx,repCost)){
+    if(close(u*(cNav/10000)*cFx,repCost))f.cost=Number((cNav/10000).toFixed(4));
+  }
+  const curNav=Number(f.nav)||0,curCost=Number(f.cost)||0;
+  if(u>0&&curNav>0&&fx>0&&rep!==undefined){
+    const calcVal=Math.round(u*curNav*fx);
+    if(Math.abs(rep-calcVal)>Math.max(50,calcVal*0.02))f.reported=calcVal;
+  }
+  if(u>0&&curCost>0&&cFx>0&&repCost!==undefined){
+    const calcCost=Math.round(u*curCost*cFx);
+    if(Math.abs(repCost-calcCost)>Math.max(50,calcCost*0.02))f.reportedCost=calcCost;
+  }
+  return f;
+}
+function normalizePolicy(raw){
+  const base=example(),p={repayments:[],...base,...(raw||{})};
+  if(!Array.isArray(p.repayments))p.repayments=[];
+  if(p.interestSnapshot===undefined&&Number(p.openingInterest)>0&&Number.isFinite(dayNumber(p.asOf))){
+    setInterestSnapshot(p,Number(p.openingInterest));
+    p.openingInterest=0;
+  }
+  const rawClient=String(p.client||'').trim();
+  if(!p.policyNo){
+    const m=rawClient.match(/保單末五碼\s*([A-Za-z0-9]+)/);
+    if(m)p.policyNo=m[1];
+  }
+  p.client=cleanCustomerName(rawClient);
+  p.policyNo=String(p.policyNo||'').trim();
+  p.product=String(p.product||'').replace(/TVAO8N/g,'TVA08N');
+  p.funds=Array.isArray(raw&&raw.funds)?raw.funds.map(f=>normalizeFundRow(f,p.asOf)):[];
+  if(Array.isArray(raw&&raw.statementFunds)){
+    p.statementFunds=raw.statementFunds.map(f=>normalizeFundRow(f,p.asOf));
+    if(p.valuationMode==='statement'&&!p.statementOutdated){
+      p.funds=clone(p.statementFunds);
+    }
+    p.statementFingerprint=JSON.stringify(p.statementFunds);
+  }
+  if(p.valuationMode==='statement'&&p.statementOutdated)p.valuationMode='calculated';
+  return p;
+}
+function snapshotState(){return{version:1,saved_at:new Date().toISOString(),policies:clone(policies),selected};}
+function scheduleSave(){
+  dirty=true;
+  setSaveStatus('有未儲存的變更…',true);
+  if(saveTimer)clearTimeout(saveTimer);
+  saveTimer=setTimeout(()=>{saveTimer=null;persistState();},900);
+}
+function persistState(){
+  if(saveInFlight){
+    saveQueued??=saveInFlight.then(()=>{saveQueued=null;return persistState();});
+    return saveQueued;
+  }
+  saveInFlight=writeCurrentState().finally(()=>{saveInFlight=null;});
+  return saveInFlight;
+}
+async function writeCurrentState(){
+  dirty=false;
+  const snap=snapshotState();
+  setSaveStatus('儲存中…');
+  let localSaved=false;
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(snap));localSaved=true;}catch(e){}
+  try{
+    const r=await fetch('/api/policies',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(snap)});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||!j.ok)throw new Error(j.error||'本機存檔服務回覆錯誤');
+    queueNavCheck(snap.policies);
+    const ts=new Date().toLocaleTimeString('zh-TW',{timeZone:'Asia/Taipei',hour12:false});
+    setSaveStatus('已儲存 '+ts);
+    if($('toast'))$('toast').textContent='已儲存變更（'+ts+'）';
+    return {saved:'server'};
+  }catch(e){
+    const ts=new Date().toLocaleTimeString('zh-TW',{timeZone:'Asia/Taipei',hour12:false});
+    if(localSaved){
+      setSaveStatus('已儲存至此瀏覽器 '+ts);
+      if($('toast'))$('toast').textContent='已儲存至此瀏覽器（'+ts+'）';
+      return {saved:'local'};
+    }
+    dirty=true;
+    setSaveStatus('儲存失敗。 '+e.message,true);
+    return {saved:null,error:e.message};
+  }
+}
+function saveNow(){
+  if(saveTimer){clearTimeout(saveTimer);saveTimer=null;}
+  return persistState();
+}
+async function initState(){
+  let state=null,source='';
+  try{
+    const r=await fetch('/api/policies',{cache:'no-store'});
+    if(r.ok){
+      const j=await r.json();
+      if(j.ok&&j.state&&Array.isArray(j.state.policies)&&j.state.policies.length){state=j.state;source='server';}
+    }
+  }catch(e){}
+  if(!state){
+    try{
+      const raw=localStorage.getItem(STORAGE_KEY);
+      if(raw){const s=JSON.parse(raw);if(s&&Array.isArray(s.policies)&&s.policies.length){state=s;source='local';}}
+    }catch(e){}
+  }
+  if(state){
+    policies=state.policies.map(normalizePolicy);
+    selected=Math.max(0,Math.min(Number(state.selected)||0,policies.length-1));
+    const when=state.saved_at?new Date(state.saved_at).toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false}):'';
+    setSaveStatus(source==='server'?`已載入本機存檔${when?'（'+when+'）':''}`:`已載入此瀏覽器存檔${when?'（'+when+'）':''}`,false);
+  }else{
+    setSaveStatus('尚未儲存；目前顯示預設資料');
+  }
+  let applied=0;
+  for(const p of policies){
+    if(!state||p.valuationMode==='live')applied+=applyLiveQuotes(p,!state);
+  }
+  load();fundRows();renderFeed();renderPendingPreview();
+  if(source==='server')queueNavCheck(policies);
+  if(applied)scheduleSave();
+  if(!state)setSaveStatus('尚未儲存；按「儲存變更」保留目前資料');
+  $('updateAllPolicies').disabled=false;
+}
+['saveBtn','saveHoldingsBtn','saveFundsBtn','saveLoansBtn'].forEach(id=>{if($(id))$(id).onclick=saveNow;});
+const numFields=['distributions','cash','principal','apr','cap','warning','liquidation'];const textFields=['valuationMode','client','policyNo','product','insurer','currency','cashDate','start','asOf','verified'];
+function dayNumber(s){if(!/^\d{4}-\d{2}-\d{2}$/.test(s||''))return NaN;const t=Date.parse(s+'T00:00:00Z');return Number.isFinite(t)&&new Date(t).toISOString().slice(0,10)===s?t/86400000:NaN;}
+const dateControls=new WeakMap();
+const calendar=document.createElement('dialog');
+calendar.className='date-dialog';
+calendar.setAttribute('aria-labelledby','calendarTitle');
+calendar.innerHTML=`<h2 id="calendarTitle">選擇日期</h2>
+  <div class="date-month"><select aria-label="年份"></select><select aria-label="月份"></select></div>
+  <div class="date-grid"></div>
+  <div class="date-actions"><button type="button" class="btn">今天</button>
+  <button type="button" class="btn">取消</button><button type="button" class="btn primary">確定</button></div>`;
+document.body.append(calendar);
+const [calendarYear,calendarMonth]=calendar.querySelectorAll('select');
+const calendarGrid=calendar.querySelector('.date-grid');
+const [calendarToday,calendarCancel,calendarConfirm]=calendar.querySelectorAll('.date-actions button');
+let calendarField=null,calendarDay=1;
+const calendarPad=value=>String(value).padStart(2,'0');
+const calendarValue=()=>[calendarYear.value,calendarMonth.value,calendarPad(calendarDay)].join('-');
+function drawCalendar(){
+  const year=Number(calendarYear.value),month=Number(calendarMonth.value);
+  const lastDay=new Date(Date.UTC(year,month,0)).getUTCDate();
+  const firstWeekday=new Date(Date.UTC(year,month-1,1)).getUTCDay();
+  calendarDay=Math.min(calendarDay,lastDay);
+  const today=todayIso();
+  calendarGrid.replaceChildren(...[...'日一二三四五六'].map(day=>{
+    const heading=document.createElement('span');heading.textContent=day;return heading;
+  }));
+  for(let i=0;i<firstWeekday;i++)calendarGrid.append(document.createElement('span'));
+  for(let day=1;day<=lastDay;day++){
+    const button=document.createElement('button');
+    const date=[calendarYear.value,calendarMonth.value,calendarPad(day)].join('-');
+    button.type='button';button.className='btn';button.textContent=day;
+    button.setAttribute('aria-label',date);
+    button.setAttribute('aria-pressed',String(day===calendarDay));
+    if(date===today)button.setAttribute('aria-current','date');
+    button.onclick=()=>{
+      calendarGrid.querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed','false');
+      calendarDay=day;button.setAttribute('aria-pressed','true');
+    };
+    calendarGrid.append(button);
+  }
+}
+function selectCalendarDate(date){
+  const [year,month,day]=date.split('-');
+  const currentYear=Number(todayIso().slice(0,4));
+  calendarYear.replaceChildren();
+  for(let y=Math.min(1900,+year);y<=Math.max(currentYear+50,+year);y++){
+    calendarYear.add(new Option(y+' 年',String(y)));
+  }
+  calendarYear.value=year;
+  calendarMonth.value=month;
+  calendarDay=Number(day);
+  drawCalendar();
+}
+for(let month=1;month<=12;month++){
+  calendarMonth.add(new Option(month+' 月',calendarPad(month)));
+}
+calendarYear.onchange=calendarMonth.onchange=drawCalendar;
+calendarToday.onclick=()=>selectCalendarDate(todayIso());
+calendarCancel.onclick=()=>calendar.close();
+calendarConfirm.onclick=()=>{
+  const field=calendarField,value=calendarValue();
+  if(!field||!Number.isFinite(dayNumber(value)))return;
+  calendar.close();
+  field.commit(value);
+};
+function installDateControl(input,label){
+  const box=document.createElement('div');
+  const trigger=document.createElement('button');
+  box.className='date-control';
+  trigger.className='btn date-trigger';trigger.type='button';
+  trigger.setAttribute('aria-haspopup','dialog');
+  const reset=()=>{
+    trigger.textContent=input.value||'選擇日期';
+    trigger.setAttribute('aria-label',label+'：'+trigger.textContent);
+  };
+  const field={commit(value){
+    const changed=input.value!==value;
+    input.value=value;reset();
+    if(changed)input.dispatchEvent(new Event('input',{bubbles:true}));
+  }};
+  trigger.onclick=()=>{
+    calendarField=field;
+    calendar.querySelector('h2').textContent=label;
+    selectCalendarDate(Number.isFinite(dayNumber(input.value))?input.value:todayIso());
+    calendar.showModal();
+  };
+  reset.hasPendingSelection=()=>calendar.open&&calendarField===field&&calendarValue()!==input.value;
+  box.append(trigger,input);
+  dateControls.set(input,reset);
+  reset();
+  return box;
+}
+document.querySelectorAll('[data-date-label]').forEach(input=>{
+  const parent=input.parentElement;
+  parent.append(installDateControl(input,input.dataset.dateLabel));
+});
+function setInterestSnapshot(policy,amount){
+  policy.interestSnapshot=Number.isFinite(amount)&&Number.isFinite(dayNumber(policy.asOf))
+    ?{amount,date:policy.asOf,sameDayRepayments:(policy.repayments||[]).filter(entry=>entry.date===policy.asOf).length}
+    :null;
+}
+function loanBalance(p,asOf=p.asOf){
+  const loanFields=[p.principal,p.apr];
+  const complete=loanFields.every(v=>v!==''&&v!=null&&Number.isFinite(+v)&&+v>=0)&&+p.apr<=100;
+  const start=dayNumber(p.start),end=dayNumber(asOf);
+  if(!complete||!Number.isFinite(start)||!Number.isFinite(end)||end<start){
+    return {error:'請先填妥貸款本金、利率及計息日期。'};
+  }
+  const records=[...(p.repayments||[])].sort((a,b)=>a.date.localeCompare(b.date));
+  let principal=Number(p.principal),interest=Number(p.openingInterest)||0,previous=start;
+  const daily=()=>principal*Number(p.apr)/100/365;
+  const snapshot=p.interestSnapshot,anchor=dayNumber(snapshot?.date);
+  let useSnapshot=Number.isFinite(snapshot?.amount)&&snapshot.amount>=0&&anchor>=start&&anchor<=end;
+  // The snapshot already includes the repayments recorded on its date when it was entered.
+  let reflected=snapshot?.sameDayRepayments||0;
+  const applySnapshot=()=>{
+    interest=snapshot.amount;
+    previous=anchor;
+    useSnapshot=false;
+  };
+  const applied=[];
+  for(const record of records){
+    const date=dayNumber(record.date),amount=record.amount;
+    if(!Number.isFinite(date)||date<start||!Number.isFinite(amount)||amount<=0){
+      return {error:'還款金額須大於 0，還款日期不得早於計息起日。'};
+    }
+    if(date>end)break;
+    if(useSnapshot&&(date>anchor||(date===anchor&&reflected--<=0)))applySnapshot();
+    interest+=daily()*(date-previous);
+    const balance=principal+interest;
+    if(amount>Math.round(balance*100)/100+1e-9){
+      return {error:`${record.date} 的還款金額超過當日未償本息。`};
+    }
+    const interestPaid=Math.min(amount,interest);
+    const principalPaid=Math.min(amount-interestPaid,principal);
+    if(amount>=Math.round(balance*100)/100){
+      interest=0;
+      principal=0;
+    }else{
+      interest-=interestPaid;
+      principal-=principalPaid;
+    }
+    applied.push({...record,interestPaid,principalPaid});
+    previous=date;
+  }
+  if(useSnapshot)applySnapshot();
+  interest+=daily()*(end-previous);
+  return {principal,interest,daily:daily(),days:end-start,applied};
+}
+function renderRepayments(p){
+  const entries=[...(p.repayments||[])].sort((a,b)=>a.date.localeCompare(b.date));
+  const balance=loanBalance(p);
+  $('repaymentCurrency').textContent='（'+p.currency+'）';
+  $('remainingPrincipal').textContent=balance.error?'—':money(balance.principal);
+  $('remainingInterest').textContent=balance.error?'—':money(balance.interest);
+  $('finalRepaymentAmount').textContent=balance.error?'—':money(balance.principal-balance.interest);
+  $('emptyRepayments').hidden=entries.length>0;
+  $('repaymentTable').hidden=!entries.length;
+  $('repaymentRows').replaceChildren();
+  entries.forEach((entry,i)=>{
+    const result=balance.applied?.[i];
+    const status=balance.error?'請檢查貸款設定':result?'已納入試算':'晚於計算截止日';
+    const tr=document.createElement('tr');
+    [entry.date,money(entry.amount),result?money(result.interestPaid):'—',result?money(result.principalPaid):'—',status].forEach(value=>{
+      const td=document.createElement('td');
+      td.textContent=value;
+      tr.append(td);
+    });
+    $('repaymentRows').append(tr);
+  });
+}
+$('repaymentForm').onsubmit=event=>{
+  event.preventDefault();
+  const status=$('repaymentStatus');
+  const p=policies[selected],date=$('repaymentDate').value,amount=$('repaymentAmount').valueAsNumber;
+  if(dateControls.get($('repaymentDate')).hasPendingSelection()||!Number.isFinite(dayNumber(date))||date>todayIso()){
+    status.textContent='請選擇今天或更早的還款日期，並按「確定」。';
+    return;
+  }
+  if(!Number.isFinite(amount)||amount<=0){
+    status.textContent='請填入大於 0 的還款金額。';
+    return;
+  }
+  const repayments=[...(p.repayments||[]),{date,amount}];
+  const lastDate=repayments.reduce((last,entry)=>entry.date>last?entry.date:last,date);
+  const balance=loanBalance({...p,repayments},lastDate);
+  if(balance.error){status.textContent=balance.error;return;}
+  p.repayments=repayments;
+  $('repaymentAmount').value='';
+  $('repaymentDate').value='';
+  dateControls.get($('repaymentDate'))();
+  status.textContent=date>p.asOf?'已新增還款。將計算截止日選到還款日或之後，即可納入試算。':'已新增還款並重算本息。';
+  render();
+  saveNow();
+};
+function holdingCost(f,statement=false){
+  if(Number.isFinite(f.costBasis))return f.costBasis;
+  if(statement&&Number.isFinite(f.reportedCost))return f.reportedCost;
+  return f.units*f.cost*f.costFx;
+}
+function pendingTransferValue(p){
+  return (p.transfers||[]).reduce((total,event)=>total+event.pending,0);
+}
+let marketFx=new Map(),marketFxRequest;
+function referenceFx(from,to){
+  if(from===to)return {rate:1,date:''};
+  const base=from==='USD'?null:marketFx.get(from);
+  const quote=to==='USD'?null:marketFx.get(to);
+  if((from!=='USD'&&!base)||(to!=='USD'&&!quote))return null;
+  const date=base&&quote?(base.date<quote.date?base.date:quote.date):base?.date||quote?.date;
+  return {rate:(quote?.rate??1)/(base?.rate??1),date};
+}
+function currentHolding(fund,currency){
+  if(fund.ccy===currency)return {...fund,fx:1,fxDate:fund.navDate};
+  const quote=referenceFx(fund.ccy,currency);
+  return quote&&quote.date>=(fund.fxDate||'')
+    ?{...fund,fx:quote.rate,fxDate:quote.date,marketFxDate:quote.date}:fund;
+}
+function currentValuation(policy){
+  if(policy.valuationMode==='statement')return policy;
+  return {...policy,funds:policy.funds.map(fund=>currentHolding(fund,policy.currency))};
+}
+function renderMarketFx(policy){
+  const status=$('marketFxStatus');
+  status.replaceChildren();
+  const foreign=policy.funds.filter(fund=>fund.ccy!==policy.currency&&fund.units>0);
+  if(policy.valuationMode==='statement'||!foreign.length)return;
+  const dates=[...new Set(foreign.map(fund=>fund.marketFxDate).filter(Boolean))].sort();
+  if(dates.length){
+    const source=document.createElement('a');
+    source.href='https://frankfurter.dev/';
+    source.target='_blank';
+    source.rel='noopener';
+    source.textContent='Frankfurter';
+    status.append('每日參考匯率 '+dates.join('、')+' · ',source);
+    if(dates.some(date=>date<todayIso()))status.append('。部分幣別使用最近可取得的報價。');
+  }
+  if(foreign.some(fund=>!fund.marketFxDate))status.append((dates.length?' ':'')+'部分或全部外幣持倉沿用已存匯率。');
+}
+function refreshMarketFx(){
+  if(marketFxRequest)return marketFxRequest;
+  marketFxRequest=(async()=>{
+    try{
+      const response=await fetch('https://api.frankfurter.dev/v2/rates?base=USD',
+        {credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(8000)});
+      if(!response.ok)return;
+      const rates=await response.json();
+      if(!Array.isArray(rates))return;
+      const today=todayIso();
+      for(const {base,quote,rate,date} of rates){
+        if(base==='USD'&&/^[A-Z]{3}$/.test(quote)&&Number.isFinite(rate)&&rate>0&&
+          Number.isFinite(dayNumber(date))&&date<=today&&date>=(marketFx.get(quote)?.date||'')){
+          marketFx.set(quote,{rate,date});
+        }
+      }
+      updateTransferCurrencies();
+      render();
+    }catch{
+      // Keep the last available reference rate or the holding's saved rate.
+    }
+  })().finally(()=>{marketFxRequest=null;});
+  return marketFxRequest;
+}
+function calculate(p){
+const loanMayBeMissing=['安聯人壽','凱基人壽'].includes(p.insurer)||p.principal==='';
+const loanReady=!loanMayBeMissing||p.principal===0||(Number(p.principal)>0&&p.apr!==''&&p.start);
+const thresholdsReady=!loanMayBeMissing||['cap','warning','liquidation'].every(k=>p[k]!=='');
+const errors=[];for(const k of numFields){
+if(k!=='distributions'&&k!=='cash'&&((['principal','apr'].includes(k)&&(!loanReady||(loanMayBeMissing&&p.principal===0)))||(['cap','warning','liquidation'].includes(k)&&!thresholdsReady)))continue;if(p[k]===''||!Number.isFinite(Number(p[k]))||Number(p[k])<0)errors.push('金額與比率需填入有效的非負數。');}if((loanReady&&+p.apr>100)||(thresholdsReady&&(+p.cap>100||!(+p.warning>0&&+p.warning<+p.liquidation&&+p.liquidation<=100))))errors.push('通知門檻必須大於 0、低於扣抵風險門檻，且所有比率不得超過 100%。');const hasLoan=loanReady&&!(loanMayBeMissing&&p.principal===0&&!p.interestSnapshot?.amount);const balance=hasLoan?loanBalance(p):{principal:0,interest:0,daily:0,days:0};if(balance.error)errors.push(balance.error);const pending=pendingTransferValue(p);if((p.transfers||[]).some(event=>event.lastDate>p.asOf))errors.push('計算截止日早於已入帳的標的轉換，請使用轉換日或之後的日期。');if(!p.funds.length&&!pending&&!(Number(p.cash)>0))errors.push('尚無基金持倉，無法估算完整保單價值。');let value=Number(p.cash)+pending,cost=0,holdings=0;for(const f of p.funds){if(!f.name.trim()||!f.ccy.trim())errors.push('基金名稱與幣別不可空白。');for(const k of ['units','cost','costFx','nav','fx'])if(f[k]===''||!Number.isFinite(Number(f[k]))||Number(f[k])<0||(['costFx','fx'].includes(k)&&Number(f[k])<=0))errors.push('基金單位與淨值不可為負，匯率必須大於 0。');for(const k of ['navDate','fxDate'])if(!Number.isFinite(dayNumber(f[k]))||(dayNumber(f[k])>dayNumber(p.asOf)&&!(k==='fxDate'&&f.marketFxDate)))errors.push('淨值與匯率需有有效日期，且不可晚於計算截止日。');holdings+=f.units*f.nav*f.fx;cost+=holdingCost(f);}if(+p.cash>0&&(!Number.isFinite(dayNumber(p.cashDate))||dayNumber(p.cashDate)>dayNumber(p.asOf)))errors.push('其他帳戶餘額需要有效估值日期，且不可晚於計算截止日。');if(p.valuationMode==='statement'){if(p.statementFingerprint&&JSON.stringify(p.funds)!==p.statementFingerprint)errors.push('持倉已修改；請使用重新估算模式，或切回照片快照。');if(!p.funds.every(f=>Number.isFinite(f.reported)&&(Number.isFinite(f.reportedCost)||Number.isFinite(f.costBasis)||f.sourceFormat==='kgi-holdings')))errors.push('新增基金沒有照片列示金額，請改用重新估算模式。');else{holdings=p.funds.reduce((a,f)=>a+f.reported,0);cost=p.funds.reduce((a,f)=>a+holdingCost(f,true),0);}}if(errors.length)return{errors:[...new Set(errors)]};value+=holdings;const {principal,daily,interest,days}=balance,debt=principal+interest,ratio=value>0?debt/value*100:null,limit=value*p.cap/100;return{errors:[],loanReady,thresholdsReady,value,cost,holdings,gain:holdings-cost,principal,daily,interest,debt,days,ratio,limit,available:Math.max(0,limit-debt),net:value-debt,threshold:debt/(p.warning/100),buffer:value>0&&debt>0?Math.max(0,(1-debt/(p.warning/100)/value)*100):null};}
+function money(v,ccy){return (ccy||policies[selected].currency)+' '+v.toLocaleString('zh-TW',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function customerGroups(){
+  const groups={},order=[];
+  policies.forEach((p,idx)=>{
+    const k=customerKey(p);
+    if(!groups[k]){groups[k]=[];order.push(k);}
+    groups[k].push({policy:p,index:idx});
+  });
+  return{groups,order};
+}
+function clients(){
+  const {groups,order}=customerGroups();
+  const curCust=customerKey(policies[selected]);
+  const custSelect=$('customerSelect'),polSelect=$('clientSelect'),dl=$('customerList');
+  if(custSelect){
+    const priorCustomer=custSelect.value;
+    const priorScroll=custSelect.scrollTop;
+    const options=order.map(c=>{
+      const o=document.createElement('option');
+      o.value=c;
+      o.textContent=`${c}（${groups[c].length} 張保單）`;
+      return o;
+    });
+    custSelect.replaceChildren(...options);
+    custSelect.value=curCust;
+    if(priorCustomer===curCust){
+      custSelect.scrollTop=priorScroll;
+    }else{
+      const option=custSelect.selectedOptions[0];
+      if(option){
+        const row=option.getBoundingClientRect();
+        const box=custSelect.getBoundingClientRect();
+        if(row.top<box.top)custSelect.scrollTop+=row.top-box.top;
+        if(row.bottom>box.bottom)custSelect.scrollTop+=row.bottom-box.bottom;
+      }
+    }
+  }
+  if(dl){
+    dl.replaceChildren();
+    order.forEach(c=>{const o=document.createElement('option');o.value=c;dl.append(o);});
+  }
+  polSelect.replaceChildren();
+  const list=groups[curCust]||[];
+  list.forEach((entry,i)=>{
+    const o=document.createElement('option');
+    o.value=entry.index;
+    o.textContent=policyOptionLabel(entry.policy,i+1);
+    polSelect.append(o);
+  });
+  polSelect.value=String(selected);
+  const canDelete=policies.length>1;
+  if($('deletePolicyBtn'))$('deletePolicyBtn').hidden=!canDelete;
+  if($('confirmDeleteBtn'))$('confirmDeleteBtn').hidden=true;
+  if($('cancelDeleteBtn'))$('cancelDeleteBtn').hidden=true;
+}
+function renderCustomerPolicies(){
+  const {groups}=customerGroups();
+  const curCust=customerKey(policies[selected]);
+  const list=groups[curCust]||[];
+  if($('customerPoliciesTitle'))$('customerPoliciesTitle').textContent=`客戶「${curCust}」名下保單一覽`;
+  if($('customerPoliciesCount'))$('customerPoliciesCount').textContent=`共 ${list.length} 張保單`;
+  const rows=$('customerPolicyRows');
+  if(!rows)return;
+  rows.replaceChildren();
+  const totalsByCcy={};
+  list.forEach((entry,i)=>{
+    const p=currentValuation(entry.policy),idx=entry.index,r=calculate(p),tr=document.createElement('tr');
+    if(idx===selected)tr.style.background='#f5f5f5';
+    const noText=p.policyNo||(p.policyNo===''?`第 ${i+1} 張（未填保單號）`:'—');
+    const prodText=`${p.product||'未命名商品'}（${p.insurer||'未填保險公司'}）`;
+    let valText='資料待補',debtText='—',ratioText='—',badgeText='資料待補',badgeCls='badge warn';
+    if(!r.errors.length){
+      valText=money(r.value,p.currency);
+      debtText=money(r.debt,p.currency);
+      ratioText=r.ratio===null?'—':r.ratio.toFixed(2)+'%';
+      const level=r.ratio===null?3:r.ratio>=p.liquidation?2:r.ratio>=p.warning?1:0;
+      const labels=['低於設定通知門檻','已達通知門檻','已達扣抵風險門檻','帳戶價值為零'];
+      badgeText=labels[level];
+      badgeCls='badge '+(level>=2?'danger':level===1?'warn':'');
+      if(!r.loanReady){debtText='待確認';ratioText='—';badgeText='貸款資料待補';badgeCls='badge warn';}
+      else if(!r.thresholdsReady){badgeText='條款門檻待核對';badgeCls='badge warn';}
+      if(!totalsByCcy[p.currency])totalsByCcy[p.currency]={count:0,value:0,debt:0};
+      totalsByCcy[p.currency].count++;
+      totalsByCcy[p.currency].value+=r.value;
+      totalsByCcy[p.currency].debt+=r.debt;
+      if(!r.loanReady)totalsByCcy[p.currency].loanPending=true;
+    }
+    [noText,prodText,p.currency||'TWD',valText,debtText,ratioText].forEach((t,ci)=>{
+      const td=document.createElement('td');
+      if(ci===0&&idx===selected){const s=document.createElement('strong');s.textContent=t;td.append(s);}
+      else td.textContent=t;
+      tr.append(td);
+    });
+    const statusTd=document.createElement('td'),b=document.createElement('span');
+    b.className=badgeCls;b.textContent=badgeText;statusTd.append(b);tr.append(statusTd);
+    const actTd=document.createElement('td');
+    if(idx===selected){
+      const cur=document.createElement('span');cur.className='badge';cur.textContent='目前檢視中';actTd.append(cur);
+    }else{
+      const btn=document.createElement('button');btn.className='btn';btn.textContent='切換檢視';
+      btn.onclick=()=>{selected=idx;load();};
+      actTd.append(btn);
+    }
+    tr.append(actTd);
+    rows.append(tr);
+  });
+  const sumParts=Object.entries(totalsByCcy).map(([ccy,t])=>{
+    const ratio=t.value>0?(t.debt/t.value*100).toFixed(2)+'%':'—';
+    return `${ccy} 保單（${t.count} 張）合計現值 ${money(t.value,ccy)}｜未償本息 ${t.loanPending?'待確認':money(t.debt,ccy)}｜合計維持率 ${t.loanPending?'—':ratio}`;
+  });
+  if($('customerPoliciesSummary'))$('customerPoliciesSummary').textContent=sumParts.length?`可從工作台的「名下保單」下拉選單或下表切換檢視。${sumParts.join('；')}。`:'請補齊保單持倉資料以計算該客戶名下保單合計。';
+}
+function render(){renderCustomerPolicies();renderFeed();const policy=policies[selected],p=currentValuation(policy),r=calculate(p);renderMarketFx(p);renderCapital(policy,r);renderPerformance(p,r);renderRepayments(p);$('errors').hidden=!r.errors.length;$('errors').textContent=r.errors.join(' ');const ids=['debt','net','daily','interest','limit','available','ratio','buffer','thresholdValue','days'];if(r.errors.length){ids.forEach(id=>$(id).textContent='—');$('riskBadge').textContent='資料待補';$('riskBadge').className='badge warn';$('riskBar').style.width='0';$('riskText').textContent='修正資料後才能顯示可信的估值與風險狀態。';$('summaryRows').replaceChildren();$('reconciliation').textContent='';$('freshness').textContent='資料不完整；請檢查基金與貸款欄位。';return;}
+for(const [id,key]of Object.entries({debt:'debt',net:'net',daily:'daily',interest:'interest',limit:'limit',available:'available',thresholdValue:'threshold'}))$(id).textContent=money(r[key]);$('days').textContent=r.days+' 天';$('ratio').textContent=r.ratio===null?'無法計算':r.ratio.toFixed(2)+'%';$('buffer').textContent=r.buffer===null?'不適用':r.buffer.toFixed(2)+'%';let level=r.ratio===null?3:r.ratio>=p.liquidation?2:r.ratio>=p.warning?1:0;const labels=['低於設定通知門檻','已達通知門檻','已達扣抵風險門檻','帳戶價值為零'];$('riskBadge').textContent=labels[level];$('riskBadge').className='badge '+(level>=2?'danger':level===1?'warn':'');$('riskBar').style.width=Math.min(100,r.ratio??100)+'%';const ratioColor={low:'var(--accent)',medium:'var(--amber)',high:'var(--red)'}[maintenanceLevel(r.ratio)];
+$('ratio').style.color=r.ratio===null?'':ratioColor;
+$('riskBar').style.background=ratioColor;$('notifyLabel').textContent='通知 '+p.warning+'%';$('redeemLabel').textContent='扣抵風險 '+p.liquidation+'%';$('riskText').textContent=(p.verified==='yes'?'已由使用者標記核對條款。':'條款尚待核對；目前依自訂門檻估算。')+(level>=2?' 請核對保險公司通知及還款期限，不能據此判定已清算。':' 借款增加、利息累積或帳戶下跌，都可能提高此比例。');const dates=p.funds.flatMap(f=>[f.navDate,f.fxDate]);if(+p.cash>0)dates.push(p.cashDate);const oldest=dates.slice().sort()[0]||p.asOf;$('freshness').textContent='計算截止日 '+p.asOf+'；採用資料日期 '+oldest+' 至 '+(dates.slice().sort().at(-1)||p.asOf)+'。'+(oldest<p.asOf?'部分估值採用較早資料。':'所有輸入日期與截止日一致。')+' '+(p.statementDate?'照片估值日期為 '+p.statementDate+'。':'此保單為手動建立資料。');$('dataBadge').textContent=p.valuationMode==='statement'?'照片列示值':p.valuationMode==='live'?'公開淨值重算':'輸入淨值重算';const tbody=$('summaryRows');tbody.replaceChildren();p.funds.forEach(f=>{const tr=document.createElement('tr'),v=p.valuationMode==='statement'?f.reported:f.units*f.nav*f.fx;[f.name,f.units.toLocaleString('zh-TW',{maximumFractionDigits:9}),f.nav.toFixed(4)+' '+f.ccy, f.ccy===p.currency?'—':p.currency+' '+(f.nav*f.fx).toLocaleString('zh-TW',{minimumFractionDigits:4,maximumFractionDigits:6}),f.fx.toLocaleString('zh-TW',{minimumFractionDigits:4,maximumFractionDigits:8}),money(v),r.value>0?(v/r.value*100).toFixed(2)+'%':'—'].forEach(t=>{const td=document.createElement('td');td.textContent=t;tr.append(td);});tbody.append(tr);});const stmtTotal=(p.statementFunds||p.funds).reduce((a,f)=>a+(Number(f.reported)||0),0);$('reconciliation').textContent=(p.insurer==='安聯人壽'?'累計現金給付 ':'累計已領配息 ')+money(Number(p.distributions))+'，未加回帳戶現值。'+(p.statementDate?'照片持倉合計 '+p.currency+' '+stmtTotal.toLocaleString('zh-TW')+'；以目前輸入的單位數、淨值與匯率重算為 '+money(p.funds.reduce((a,f)=>a+f.units*f.nav*f.fx,0))+'。照片模式採原列示金額；公開淨值或手動模式會隨淨值與匯率變更。':'');
+if(p.insurer==='安聯人壽'){
+  $('freshness').textContent+=' 安聯截圖只涵蓋已匯入基金，完整保單價值請以安聯保單總覽為準。';
+}
+if(p.funds.some(f=>f.sourceFormat==='kgi-transfer')){
+  $('freshness').textContent+=' 部分持倉源自凱基轉入紀錄，請依表列日期及保險公司的持倉資料核對。';
+}
+if(['安聯人壽','凱基人壽'].includes(p.insurer)||!r.loanReady){
+  if(!r.loanReady){
+    ['debt','net','daily','interest','available','ratio','days'].forEach(id=>$(id).textContent='—');
+  }else if(p.principal===0){$('days').textContent='—';}
+  if(!r.thresholdsReady||!r.loanReady){
+    ['limit','available','buffer','thresholdValue'].forEach(id=>$(id).textContent='—');
+    $('riskBadge').textContent=r.loanReady?'條款門檻待核對':'貸款資料待補';
+    $('riskBadge').className='badge warn';$('riskBar').style.width='0';
+    $('notifyLabel').textContent='通知門檻待核對';$('redeemLabel').textContent='扣抵門檻待核對';
+    $('riskText').textContent='請依保單條款填入借款上限及風險門檻。';
+  }
+}
+}
+function fundRows(){const body=$('fundRows');body.replaceChildren();policies[selected].funds.forEach((f,i)=>{const tr=document.createElement('tr');for(const [key,label,type]of [['name','基金名稱','text'],['ccy','基金幣別','text'],['units','持有單位','number'],['cost','成本淨值','number'],['costFx','成本匯率','number'],['costBasis','剩餘本金','number'],['nav','最新淨值','number'],['navDate','淨值日期','date'],['fx','估值匯率','number'],['fxDate','匯率日期','date']]){const td=document.createElement('td'),input=document.createElement('input');input.type=type==='date'?'hidden':type;input.value=f[key]??'';if(key==='costBasis')input.placeholder=String(Number(holdingCost(f,policies[selected].valuationMode==='statement').toFixed(2)));input.setAttribute('aria-label',`第 ${i+1} 筆${label}`);if(type==='number'){input.min='0';input.step='any';}input.addEventListener('input',()=>{const policy=policies[selected];if(key==='costBasis'){
+  if(input.value!==''&&(!Number.isFinite(input.valueAsNumber)||input.valueAsNumber<0))return;
+  if(input.value==='')delete f.costBasis;else f.costBasis=input.valueAsNumber;
+  const snapshot=policy.statementFunds?.find(row=>row.name===f.name&&row.units===f.units);
+  if(snapshot){if(f.costBasis===undefined)delete snapshot.costBasis;else snapshot.costBasis=f.costBasis;}
+  if(policy.statementFunds)policy.statementFingerprint=JSON.stringify(policy.statementFunds);
+  render();scheduleSave();return;
+}policy.valuationMode='calculated';$('valuationMode').value='calculated';f[key]=type==='number'?(input.value===''?'':Number(input.value)):input.value;if(key==='nav'){f.navInput=f.nav;policy.autoNav=false;}if(key==='navDate'){f.navInputDate=f.navDate;policy.autoNav=false;}render();scheduleSave();});td.append(type==='date'?installDateControl(input,`第 ${i+1} 筆${label}`):input);tr.append(td);}const td=document.createElement('td'),b=document.createElement('button');b.className='btn';b.textContent='移除';b.setAttribute('aria-label',`移除第 ${i+1} 筆基金`);b.onclick=()=>{policies[selected].valuationMode='calculated';$('valuationMode').value='calculated';policies[selected].funds.splice(i,1);fundRows();render();scheduleSave();};td.append(b);tr.append(td);body.append(tr);});}
+function showInterestBasis(policy){
+  $('interestBasis').textContent=policy.interestSnapshot
+    ?'利息基準日 '+policy.interestSnapshot.date
+    :'有帳單金額時可直接填入，基準日採目前選定的計算截止日。';
+}
+$('currentInterest').addEventListener('input',()=>{
+  const policy=policies[selected],input=$('currentInterest');
+  if(!input.validity.valid)return;
+  setInterestSnapshot(policy,input.valueAsNumber);
+  showInterestBasis(policy);render();scheduleSave();
+});
+function load(){const p=policies[selected];$('currentInterest').value=p.interestSnapshot?.amount??'';showInterestBasis(p);[...numFields,...textFields].forEach(id=>{if($(id)){$(id).value=p[id]??'';dateControls.get($(id))?.();}});$('repaymentAmount').value='';$('repaymentDate').value='';dateControls.get($('repaymentDate'))();$('repaymentStatus').textContent='';clients();fundRows();loadCapital(p);resetFundTransfer(p);render();if(!$('simulation').hidden) simulator.reset();}
+for(const id of [...numFields,...textFields])$(id).addEventListener('input',()=>{const policy=policies[selected];
+if(id==='currency'&&$(id).value!==policy.currency&&(Number.isFinite(policy.initialInvestment)||policy.capitalFlows?.length||policy.transfers?.length)){
+  $(id).value=policy.currency;
+  $('toast').textContent='已有以此幣別登錄的投入、款項或轉換資料。';return;
+}
+if(id==='valuationMode'&&$(id).value==='statement'&&policy.statementOutdated){
+  $(id).value=policy.valuationMode;
+  $('toast').textContent='原始照片早於已登錄的基金轉換，請匯入最新持倉照片。';return;
+}
+if(id==='valuationMode')policy.autoNav=$(id).value==='live';
+policy[id]=numFields.includes(id)?($(id).value===''?'':Number($(id).value)):$(id).value;if(['client','policyNo','product','currency'].includes(id))clients();if(id==='valuationMode'&&$(id).value==='live'){applyLiveQuotes(policies[selected],true);fundRows();}if(id==='valuationMode'&&$(id).value==='statement'&&policies[selected].statementFunds){policies[selected].funds=clone(policies[selected].statementFunds);policies[selected].statementFingerprint=JSON.stringify(policies[selected].funds);fundRows();}render();scheduleSave();});
+function switchTab(tabId){document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===tabId)));['overview','holdings','loans','simulation'].forEach(id=>$(id).hidden=id!==tabId);if(tabId==='simulation') simulator.reset();}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+$('openUploadBtn').onclick=()=>{switchTab('holdings');$('photo').focus();$('uploadPanel').scrollIntoView({behavior:'smooth',block:'start'});};
+$('customerSelect').onchange=()=>{
+  const targetCust=$('customerSelect').value;
+  const idx=policies.findIndex(p=>customerKey(p)===targetCust);
+  if(idx>=0){selected=idx;load();}
+};
+$('clientSelect').onchange=()=>{selected=Number($('clientSelect').value);load();};
+function addPolicyForCurrentCustomer(){
+  const cur=policies[selected]||example();
+  const cust=customerKey(cur);
+  const {groups}=customerGroups();
+  const count=(groups[cust]||[]).length+1;
+  const d=todayIso();
+  const p=example();
+  p.client=cust;
+  p.policyNo='';
+  p.product=`新增投資型保單 #${count}`;
+  p.insurer=cur.insurer||'新光人壽';
+  p.currency=cur.currency||'TWD';
+  p.principal=0;p.apr=cur.apr||3.8;p.start=d;p.asOf=d;p.cash=0;p.cashDate=d;
+  p.funds=[{name:'待填基金 1',ccy:p.currency,units:100,cost:10,costFx:1,nav:10,navDate:d,fx:1,fxDate:d}];
+  policies.push(p);
+  selected=policies.length-1;
+  load();
+  switchTab('holdings');
+  saveNow();
+}
+$('addPolicyForClient').onclick=addPolicyForCurrentCustomer;
+$('overviewAddPolicyBtn').onclick=addPolicyForCurrentCustomer;
+$('addClient').onclick=()=>{
+  const {order}=customerGroups();
+  const d=todayIso();
+  const p=example();
+  p.client='新客戶 '+(order.length+1);
+  p.policyNo='';
+  p.product='新增投資型保單 #1';
+  p.principal=0;p.apr=3.8;p.start=d;p.asOf=d;p.cash=0;p.cashDate=d;
+  p.funds=[{name:'待填基金 1',ccy:'TWD',units:100,cost:10,costFx:1,nav:10,navDate:d,fx:1,fxDate:d}];
+  policies.push(p);
+  selected=policies.length-1;
+  load();
+  switchTab('holdings');
+  saveNow();
+};
+$('deletePolicyBtn').onclick=()=>{
+  if(policies.length<=1)return;
+  $('deletePolicyBtn').hidden=true;
+  $('confirmDeleteBtn').hidden=false;
+  $('cancelDeleteBtn').hidden=false;
+};
+$('cancelDeleteBtn').onclick=()=>{
+  $('deletePolicyBtn').hidden=policies.length<=1;
+  $('confirmDeleteBtn').hidden=true;
+  $('cancelDeleteBtn').hidden=true;
+};
+$('confirmDeleteBtn').onclick=()=>{
+  if(policies.length<=1)return;
+  const curCust=customerKey(policies[selected]);
+  policies.splice(selected,1);
+  const sameCustIdx=policies.findIndex(p=>customerKey(p)===curCust);
+  selected=sameCustIdx>=0?sameCustIdx:Math.max(0,Math.min(selected,policies.length-1));
+  load();
+  saveNow();
+};
+$('addFund').onclick=()=>{const p=policies[selected];p.valuationMode='calculated';$('valuationMode').value='calculated';const d=todayIso();if(dayNumber(d)>dayNumber(p.asOf)){p.asOf=d;$('asOf').value=d;dateControls.get($('asOf'))();}p.funds.push({name:'待填基金',ccy:'USD',units:1,cost:10,costFx:1,nav:10,navDate:d,fx:1,fxDate:d});fundRows();render();scheduleSave();};
+function fundIdentity(name){
+  const title=String(name||'').trim();
+  const match=title.match(/^([A-Z][A-Z0-9]{2,})(?:\s+|(?=[\u3400-\u9fff]))(.+)$/i);
+  if(match){
+    const code=match[1].toUpperCase();
+    if(dailyFeed.registered?.[code]||(/\d/.test(code)&&/[\u3400-\u9fff]/.test(match[2])))return {code,title:match[2]};
+  }
+  return {code:'',title};
+}
+function fundRoute(f){
+  return dailyFeed.routes?.[f.ccy+'|'+f.name]||fundIdentity(f.name).code;
+}
+function quoteFor(f){
+  return (dailyFeed.quotes||[]).find(q=>q.code===fundRoute(f)&&q.currency===f.ccy);
+}
+function applyLiveQuotes(p,forceMode){
+  let applied=0,usable=false;
+  for(const f of p.funds){
+    const quote=quoteFor(f);
+    if(!quote||!(Number(f.units)>0)||quote.nav_date<f.navDate)continue;
+    usable=true;
+    if(quote.nav!==f.nav||quote.nav_date!==f.navDate){
+      f.navInput??=f.nav;
+      f.navInputDate??=f.navDate;
+      f.nav=quote.nav;
+      f.navDate=quote.nav_date;
+      applied++;
+    }
+  }
+  if(usable||forceMode){
+    if(p.valuationMode!=='live'){p.valuationMode='live';applied++;}
+    const today=todayIso();
+    if(dayNumber(today)>dayNumber(p.asOf)){p.asOf=today;applied++;}
+  }
+  return applied;
+}
+let savedHoldingSignature='',navRequest=null,navQueued=false,navMessage='';
+function queueNavCheck(list){
+  const signature=JSON.stringify([...new Set(list.flatMap(p=>p.funds.filter(f=>Number(f.units)>0).map(f=>f.ccy+'|'+f.name)))].sort());
+  if(signature===savedHoldingSignature){applyPublicFeed();return;}
+  savedHoldingSignature=signature;
+  if(navRequest){navQueued=true;return;}
+  updatePublicNav();
+}
+function applyPublicFeed(all=false){
+  let changed=0;
+  for(const p of policies){
+    if(!all&&(p.autoNav===false||(p.autoNav!==true&&p.valuationMode==='statement')))continue;
+    if(applyLiveQuotes(p,false))changed++;
+  }
+  if(changed){
+    const p=policies[selected];
+    $('valuationMode').value=p.valuationMode;
+    $('asOf').value=p.asOf;
+    dateControls.get($('asOf'))?.();
+    for(const [i,f] of p.funds.entries()){
+      const row=$('fundRows').rows[i];
+      const nav=row?.querySelector('[aria-label$=最新淨值]');
+      const date=row?.querySelector('.date-control input');
+      if(nav&&nav!==document.activeElement)nav.value=f.nav;
+      if(date&&!dateControls.get(date)?.hasPendingSelection()){
+        date.value=f.navDate;dateControls.get(date)?.();
+      }
+    }
+    scheduleSave();
+  }
+  if(changed)render();
+  return changed;
+}
+function updatePublicNav(force=false,readOnly=false,all=false){
+  if(navRequest)return navRequest;
+  navRequest=refreshPublicNav(force,readOnly,all).finally(()=>{
+    navRequest=null;
+    if(navQueued){navQueued=false;updatePublicNav();}
+  });
+  return navRequest;
+}
+async function refreshPublicNav(force,readOnly,all){
+  if(!readOnly){navMessage='正在查詢公開淨值…';renderFeed();}
+  try{
+    const url=readOnly?'/api/nav':'/api/nav/refresh';
+    const options=readOnly?{cache:'no-store'}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({force})};
+    const response=await fetch(url,options);
+    const data=await response.json();
+    if(!response.ok||!data.ok)throw Error(data.error||'無法讀取公開淨值');
+    dailyFeed=data.feed;
+    const changed=applyPublicFeed(all);
+    navMessage='';
+    render();
+    return {ok:true,changed};
+  }catch(error){
+    if(!readOnly){navMessage='公開淨值暫時無法更新，已保留原估值。';savedHoldingSignature='';}
+    renderFeed();
+    return {ok:false};
+  }
+}
+async function updateAllPolicies(){
+  const button=$('updateAllPolicies');
+  const label=$('updateAllLabel');
+  const status=$('updateAllStatus');
+  button.disabled=true;
+  button.setAttribute('aria-busy','true');
+  label.textContent='正在更新所有保單…';
+  status.textContent='正在查詢各保單持倉的公開淨值。';
+  try{
+    if(dirty||saveInFlight){
+      const before=await saveNow();
+      if(before.saved!=='server'){
+        status.textContent='請先成功儲存目前的變更，再更新所有保單。';
+        return;
+      }
+    }
+    while(navRequest)await navRequest;
+    const result=await updatePublicNav(true,false,true);
+    if(!result.ok){
+      status.textContent='暫時無法取得公開淨值，已保留原估值。';
+      return;
+    }
+    const funds=policies.flatMap(p=>p.funds).filter(f=>Number(f.units)>0);
+    if(!funds.length){
+      status.textContent='目前沒有可更新的基金持倉。';
+      return;
+    }
+    const tracked=new Set(funds.map(f=>fundRoute(f)));
+    const incomplete=funds.some(f=>!quoteFor(f)||quoteFor(f).nav_date<f.navDate)||
+      Object.values(dailyFeed.runs||{}).some(run=>run.errors?.some(entry=>tracked.has(entry.code)));
+    const summary=`已檢查 ${policies.length} 張，更新 ${result.changed} 張。`;
+    if(result.changed&&(await saveNow()).saved!=='server'){
+      status.textContent=summary+' 儲存未完成，請重試儲存。';
+    }else{
+      status.textContent=summary+(incomplete?' 部分持倉沿用原估值。':'');
+    }
+  }finally{
+    button.disabled=false;
+    button.removeAttribute('aria-busy');
+    label.textContent='一鍵更新所有保單';
+  }
+}
+function mergeRecognizedIntoPolicy(target,rec,replaceExistingFunds){
+  if(rec.policyNo)target.policyNo=String(rec.policyNo).trim();
+  if(rec.client)target.client=cleanCustomerName(rec.client);
+  if(rec.product)target.product=rec.product;
+  if(rec.insurer&&['新光人壽','凱基人壽','安聯人壽','原台新人壽商品（承接公司待核對）','其他'].includes(rec.insurer))target.insurer=rec.insurer;
+  if(rec.currency)target.currency=rec.currency;
+  if(rec.statementDate){target.statementDate=rec.statementDate;if(rec.statementDate>target.asOf)target.asOf=rec.statementDate;}
+  if(rec.loan){if(Number.isFinite(rec.loan.principal))target.principal=rec.loan.principal;if(Number.isFinite(rec.loan.apr))target.apr=rec.loan.apr;if(rec.loan.start)target.start=rec.loan.start;}
+  const incoming=(rec.funds||[]).map(f=>({...f,reported:Number.isFinite(f.reported)?f.reported:undefined,
+    reportedCost:Number.isFinite(f.reportedCost)?f.reportedCost:undefined}));
+  if(replaceExistingFunds){
+    target.funds=incoming;
+    if(Number.isFinite(rec.distributions))target.distributions=Number(rec.distributions);
+  }else{
+    for(const f of incoming){
+      const code=f.name.split(' ')[0];
+      const idx=target.funds.findIndex(x=>x.ccy===f.ccy&&(x.name===f.name||(/^[A-Z0-9-]+$/.test(code)&&x.name.split(' ')[0]===code)));
+      if(idx>=0)target.funds[idx]=f;else target.funds.push(f);
+    }
+    if(Number.isFinite(rec.distributions)&&rec.distributions>0)target.distributions=Math.max(Number(target.distributions)||0,Number(rec.distributions));
+  }
+  if(rec.insurer==='安聯人壽'&&target.funds.every(f=>Number.isFinite(f.cashPaid))){
+    target.distributions=target.funds.reduce((sum,f)=>sum+f.cashPaid,0);
+  }
+  target.statementFunds=clone(target.funds);
+  target.statementFingerprint=JSON.stringify(target.funds);
+  delete target.statementOutdated;
+  target.valuationMode=target.funds.every(f=>Number.isFinite(f.reported)&&Number.isFinite(f.reportedCost))?'statement':'calculated';
+}
+function blankPolicyFromRec(rec,forcedClient){
+  const p=example();
+  p.policyNo=String(rec.policyNo||'').trim();
+  p.client=forcedClient||(rec.client?cleanCustomerName(rec.client):'');
+  p.product=rec.product||'';
+  p.principal='';p.apr='';p.start='';p.openingInterest='';p.funds=[];p.distributions=0;p.cash=0;p.cashDate=p.asOf;
+  if(['安聯人壽','凱基人壽'].includes(rec.insurer)){
+    p.client=forcedClient||'';
+    p.product=rec.product||'';
+    Object.assign(p,{principal:'',apr:'',start:'',openingInterest:'',cap:'',warning:'',liquidation:''});
+  }
+  return p;
+}
+function checkImportGroup(records,target,customer){
+  const variants=[
+    ['被保險人姓名',records.map(r=>r.client&&cleanCustomerName(r.client)).concat(customer||(target?.client&&cleanCustomerName(target.client)))],
+    ['保單號碼',records.map(r=>String(r.policyNo||'').trim()).concat(target?.policyNo)],
+    ['保險公司',records.map(r=>r.insurer).concat(target?.insurer)],
+    ['計價幣別',records.map(r=>r.currency||(r.transfers?.length?'TWD':'')).concat(target?.currency)]
+  ];
+  for(const [label,values] of variants){
+    if(new Set(values.filter(v=>v&&v!=='未命名客戶')).size>1)
+      throw Error(`這批圖片的${label}不一致。請只上傳同一位客戶、同一張保單的圖片，並核對匯入對象。`);
+  }
+}
+function startImport(records,mode,index){
+  const current=policies[index],target=mode==='current'?current:null;
+  const customer=mode==='new_for_customer'?customerKey(current):'';
+  checkImportGroup(records,target,customer);
+  if(records.filter(rec=>rec.sourceFormat==='kgi-holdings').length>1)
+    throw Error('每批請上傳一份完整的凱基實際持倉總覽，並可搭配多張歷史交易明細。');
+  const first=records[0]||{insurer:'其他'};
+  const draft=target?clone(target):blankPolicyFromRec(first,customer);
+  if(!target)draft.insurer=first.insurer||'其他';
+  return {matchIndex:target?index:-1,target,draft,images:[]};
+}
+function appendRecognizedImage(item,rec,imageName){
+  if(rec.transfers?.length){
+    collectKgiTransfers(item,rec);
+  }else if(rec.sourceFormat==='kgi-holdings'){
+    item.kgiStatement=rec;
+  }else{
+    mergeRecognizedIntoPolicy(item.draft,rec,item.images.length===0&&item.matchIndex<0);
+  }
+  if(rec.client)item.draft.client=cleanCustomerName(rec.client);
+  item.images.push(imageName);
+}
+function pendingFundValue(p,f){
+  if(![f.units,f.nav,f.fx].every(Number.isFinite)||f.units<0||f.nav<0||f.fx<=0)return NaN;
+  if(p.valuationMode==='statement'&&Number.isFinite(f.reported))return f.reported;
+  return f.units*f.nav*f.fx;
+}
+function pendingPolicyTotal(p){
+  if(!p.funds.length||!Number.isFinite(p.cash)||p.cash<0)return NaN;
+  return p.cash+pendingTransferValue(p)+p.funds.reduce((a,f)=>a+pendingFundValue(p,f),0);
+}
+function pendingInput(value,type,onInput,extraAttrs){
+  const el=document.createElement('input');el.type=type==='date'?'hidden':type;el.value=value??'';
+  if(type==='number'){el.min='0';el.step='any';}
+  if(extraAttrs)for(const [k,v]of Object.entries(extraAttrs))el.setAttribute(k,v);
+  el.addEventListener('input',onInput);
+  return type==='date'?installDateControl(el,extraAttrs?.['aria-label']||'日期'):el;
+}
+function pendingSelect(value,options,onInput){
+  const el=document.createElement('select');
+  for(const o of options){const opt=document.createElement('option');opt.value=o;opt.textContent=o;el.append(opt);}
+  if(value&&!options.includes(value)){const opt=document.createElement('option');opt.value=value;opt.textContent=value;el.append(opt);}
+  el.value=value||options[0];
+  el.addEventListener('input',onInput);return el;
+}
+function pendingLabel(text,node,full){
+  const l=document.createElement(node.classList.contains('date-control')?'div':'label');if(full)l.className='full';l.textContent=text;l.append(node);return l;
+}
+function markDraftEdited(item){
+  item.draft.valuationMode='calculated';
+  if(!item.kgiStatement)item.draft.statementFunds=undefined;
+  item.draft.statementFingerprint=undefined;
+}
+function refreshPendingTotals(){
+  const has=Boolean(pendingImport);
+  if($('confirmImport'))$('confirmImport').disabled=!has||photoBusy||importSaving;
+  if($('cancelImport'))$('cancelImport').hidden=!has;
+  if(!has){
+    if($('confirmSummary'))$('confirmSummary').textContent='請選擇同一張保單的圖片。';
+    return;
+  }
+  const item=pendingImport,draft=item.draft,value=pendingPolicyTotal(draft);
+  $('pendingTotal-0').textContent=Number.isFinite(value)?money(value,draft.currency):'待補資料';
+  $('pendingCard-0').querySelectorAll('[data-value-cell]').forEach(td=>{
+    const f=draft.funds[Number(td.dataset.valueCell)];
+    const value=fundValue(f);
+    td.textContent=Number.isFinite(value)?value.toLocaleString('zh-TW',{maximumFractionDigits:2}):'—';
+  });
+  const action=item.matchIndex>=0?'確認更新此保單':'確定新增此保單';
+  $('confirmImport').textContent=action;
+  $('confirmSummary').textContent=`待確認：${item.images.length} 張圖片，合併為 1 張保單。核對無誤後按「${action}」。`;
+}
+function renderPendingPreview(){
+  const wrap=$('pendingPreview'),list=$('pendingList');
+  list.replaceChildren();
+  const has=Boolean(pendingImport);
+  wrap.hidden=!has;
+  if(!has){refreshPendingTotals();return;}
+  {
+    const item=pendingImport,i=0,d=item.draft;
+    const card=document.createElement('article');card.className='pending-card';card.id='pendingCard-'+i;
+    const row=document.createElement('div');row.className='row';
+    const h=document.createElement('h3');h.style.margin='0';h.textContent=`${d.client||'未命名客戶'}｜${d.product||'未命名商品'}`;
+    const badge=document.createElement('span');badge.className='badge '+(item.matchIndex>=0?'warn':'');badge.textContent=item.matchIndex>=0?'更新目前這張保單':`新增至「${d.client||'新客戶'}」名下`;
+    row.append(h,badge);card.append(row);
+    const meta=document.createElement('p');meta.className='sub';
+    meta.textContent=`保單號碼 ${d.policyNo||'未辨識'}｜基金 ${d.funds.length} 檔 `;
+    meta.append(document.createTextNode(`${item.matchIndex>=0&&policies[item.matchIndex]?`｜目標保單：${policies[item.matchIndex].client}（${policies[item.matchIndex].policyNo||'無號碼'}）`:''}｜來源圖片 ${item.images.length} 張`));
+    card.append(meta);
+    const fields=document.createElement('div');fields.className='fields';
+    fields.append(
+      pendingLabel('客戶姓名／代號（同名即歸入同一客戶下拉選單）',pendingInput(d.client,'text',e=>{d.client=e.target.value.trim();h.textContent=`${d.client||'未命名客戶'}｜${d.product||'未命名商品'}`;if(item.matchIndex<0)badge.textContent=`新增至「${d.client||'新客戶'}」名下`;},{list:'customerList'})),
+      ...(d.insurer==='安聯人壽'?[]:[pendingLabel('保單號碼',pendingInput(d.policyNo,'text',e=>{d.policyNo=e.target.value.trim();}))]),
+      pendingLabel('保單商品名稱',pendingInput(d.product,'text',e=>{d.product=e.target.value;h.textContent=`${d.client||'未命名客戶'}｜${d.product||'未命名商品'}`;}),true),
+      pendingLabel('保險公司',pendingSelect(d.insurer,['新光人壽','凱基人壽','安聯人壽','原台新人壽商品（承接公司待核對）','其他'],e=>{d.insurer=e.target.value;if(d.insurer==='安聯人壽')d.policyNo='';renderPendingPreview();})),
+      pendingLabel('計價幣別',pendingSelect(d.currency,['TWD','USD'],e=>{d.currency=e.target.value;markDraftEdited(item);refreshPendingTotals();})),
+      pendingLabel('其他帳戶餘額',pendingInput(d.cash,'number',e=>{d.cash=e.target.valueAsNumber;d.cashDate=d.asOf;refreshPendingTotals();})),
+      pendingLabel('累計現金給付／已領配息',pendingInput(d.distributions,'number',e=>{d.distributions=e.target.value===''?0:Number(e.target.value);})),
+      pendingLabel('保貸金額（無貸款填 0）',pendingInput(d.principal,'number',e=>{d.principal=e.target.value===''?'':e.target.valueAsNumber;})),
+      pendingLabel('貸款年利率（%）',pendingInput(d.apr,'number',e=>{d.apr=e.target.value===''?'':e.target.valueAsNumber;})),
+      pendingLabel('當前累計未償利息（選填）',pendingInput(d.interestSnapshot?.amount,'number',e=>{if(e.target.validity.valid)setInterestSnapshot(d,e.target.valueAsNumber);})),
+      pendingLabel('貸款計息起日',pendingInput(d.start,'date',e=>{d.start=e.target.value;},{'aria-label':'匯入貸款計息起日'}))
+    );
+    card.append(fields);
+    if(item.kgiStatement){
+      const statement=item.kgiStatement;
+      const original=document.createElement('p');
+      original.className='sub';
+      const total=statement.reportedTotal??statement.funds.reduce((sum,f)=>sum+f.reported,0);
+      original.textContent=`凱基實際持倉｜${statement.statementDate}｜原圖${statement.reportedTotal==null?'逐列市值加總':'參考市值合計'} ${money(total,statement.currency)}。`;
+      card.append(original);
+    }
+    if(item.kgiRows?.length){
+      const note=document.createElement('p');
+      note.className='sub';
+      note.textContent=item.kgiStatement?
+        '持倉按實際持倉圖填入，轉入明細供比對及參考成本。單位差額僅供核對，管理費與基金費用暫不計入。':
+        '已用轉入紀錄帶入暫估持倉。單位優先取最後交易日的累積單位，成本按已辨識的轉入金額加權，估值用最後交易日淨值及參考匯率。請對照實際持倉，尤其是單位有差異或交易紀錄不完整時。';
+      const source=document.createElement('details'),summary=document.createElement('summary');
+      summary.textContent=item.kgiStatement?'比對凱基歷史轉入與實際持倉':'對照凱基轉入紀錄';
+      source.open=Boolean(item.kgiStatement);
+      const table=document.createElement('div');
+      source.append(summary,table);
+      renderKgiSummary(table,item.kgiRows,item.kgiStatement?.funds);
+      card.append(note,source);
+    }
+
+    const tw=document.createElement('div');tw.className='table-wrap';tw.style.marginTop='12px';
+    const table=document.createElement('table');
+    table.innerHTML='<thead><tr><th>基金名稱／代碼</th><th>幣別</th><th>持有單位</th><th>成本淨值</th><th>成本匯率</th><th>估值用淨值</th><th>淨值日期</th><th>估值匯率</th><th>匯率日期</th><th>原圖列示現值</th><th>試算現值</th><th>操作</th></tr></thead>';
+    const tb=document.createElement('tbody');
+    const fundValue=f=>pendingFundValue(d,f);
+    d.funds.forEach((f,fi)=>{
+      const tr=document.createElement('tr');
+      const textCell=(key,label)=>{
+        const td=document.createElement('td');
+        const el=pendingInput(f[key],'text',e=>{f[key]=e.target.value;if(item.kgiStatement){markDraftEdited(item);refreshPendingTotals();}},{'aria-label':`匯入第 ${fi+1} 筆${label}`});
+        td.append(el);return td;
+      };
+      const nameCell=textCell('name','基金名稱'),hint=item.kgiHints?.get(f);
+      if(hint){
+        const source=document.createElement('div');
+        source.className='sub';source.textContent=hint;nameCell.append(source);
+      }
+      tr.append(nameCell,textCell('ccy','基金幣別'));
+      const numCell=(key,label)=>{
+        const td=document.createElement('td');const el=pendingInput(f[key],'number',e=>{
+          f[key]=e.target.value===''?'':Number(e.target.value);
+          markDraftEdited(item);
+          const vc=tr.querySelector('[data-value-cell]');
+          if(vc)vc.textContent=Number.isFinite(fundValue(f))?Number(fundValue(f)).toLocaleString('zh-TW',{maximumFractionDigits:2}):'—';
+          refreshPendingTotals();
+        },{'aria-label':`匯入第 ${fi+1} 筆${label}`});td.append(el);return td;
+      };
+      tr.append(numCell('units','持有單位'),numCell('cost','成本淨值'),numCell('costFx','成本匯率'),numCell('nav','目前淨值'));
+      const dateCell=key=>{
+        const td=document.createElement('td');const el=pendingInput(f[key],'date',e=>{
+          f[key]=e.target.value;markDraftEdited(item);refreshPendingTotals();
+        },{'aria-label':`匯入第 ${fi+1} 筆${key==='navDate'?'淨值日期':'匯率日期'}`});td.append(el);return td;
+      };
+      tr.append(dateCell('navDate'),numCell('fx','估值匯率'),dateCell('fxDate'));
+      const listed=document.createElement('td');
+      listed.textContent=Number.isFinite(f.reported)?f.reported.toLocaleString('zh-TW'):'—';
+      tr.append(listed);
+      const val=document.createElement('td');val.textContent=Number.isFinite(fundValue(f))?Number(fundValue(f)).toLocaleString('zh-TW',{maximumFractionDigits:2}):'—';val.dataset.valueCell=fi;tr.append(val);
+      const act=document.createElement('td');const rm=document.createElement('button');rm.className='btn';rm.textContent='移除';
+      rm.onclick=()=>{d.funds.splice(fi,1);markDraftEdited(item);renderPendingPreview();};
+      act.append(rm);tr.append(act);tb.append(tr);
+    });
+    table.append(tb);tw.append(table);card.append(tw);
+    const add=document.createElement('button');add.className='btn';add.style.marginTop='8px';add.textContent='＋ 新增基金';
+    add.onclick=()=>{const t=todayIso();d.funds.push({name:'',ccy:d.currency,units:'',cost:'',costFx:'',nav:'',navDate:t,fx:'',fxDate:t});markDraftEdited(item);renderPendingPreview();};
+    card.append(add);
+    const totals=document.createElement('div');totals.className='draft-totals';
+    const initial=pendingInput(d.initialInvestment,'number',e=>{
+      d.initialInvestment=e.target.value===''?'':e.target.valueAsNumber;
+    },{placeholder:'輸入實際投入金額',min:'0'});
+    const total=document.createElement('div');
+    total.textContent=item.kgiStatement?'保單採用市值 ':
+      item.kgiHints?.size?'依表列日期估算的保單總淨值 ':'保單目前估算總淨值 ';
+    const output=document.createElement('output');output.id='pendingTotal-'+i;total.append(output);
+    const date=pendingInput(d.initialInvestmentDate,'date',e=>{
+      d.initialInvestmentDate=e.target.value;
+    },{'aria-label':'匯入初始投入日期'});
+    totals.append(pendingLabel('保單初始投入總金額',initial),pendingLabel('初始投入日期',date),total);
+    card.append(totals);
+    list.append(card);
+  }
+  refreshPendingTotals();
+}
+function applyDraftToExisting(target,draft){
+  for(const k of ['policyNo','client','product','insurer','currency','statementDate','distributions','valuationMode','autoNav','principal','apr','start','openingInterest','interestSnapshot','initialInvestment','initialInvestmentDate','cash','cashDate'])if(draft[k]!==undefined)target[k]=clone(draft[k]);
+  target.client=cleanCustomerName(target.client);
+  target.funds=clone(draft.funds);
+  target.statementFunds=draft.statementFunds?clone(draft.statementFunds):undefined;
+  target.statementFingerprint=draft.statementFingerprint||undefined;
+  if(dayNumber(draft.asOf)>dayNumber(target.asOf))target.asOf=draft.asOf;
+}
+function prepareImport(item){
+  const draft=item.draft;
+  const controls=$('pendingCard-0').querySelectorAll('.date-control input');
+  if([...controls].some(input=>dateControls.get(input).hasPendingSelection()))
+    throw Error('請按各日期欄位的「確定」套用選擇。');
+  draft.product=draft.product.trim();
+  if(!draft.product)throw Error('請填寫保單名稱。');
+  if(!draft.client.trim())throw Error('請填寫被保險人姓名。');
+  draft.client=cleanCustomerName(draft.client);
+  if(draft.insurer==='安聯人壽')draft.policyNo='';
+  if(item.matchIndex>=0&&(!policies[item.matchIndex]||policies[item.matchIndex]!==item.target))
+    throw Error('原先選定的保單已變動，請重新選取匯入對象。');
+  if(!Number.isFinite(draft.initialInvestment)||draft.initialInvestment<=0)
+    throw Error('請填寫大於 0 的保單初始投入總金額。');
+  if((item.matchIndex<0||draft.initialInvestmentDate)&&
+     (!Number.isFinite(dayNumber(draft.initialInvestmentDate))||draft.initialInvestmentDate>todayIso()))
+    throw Error('請選擇今天或更早的初始投入日期。');
+  if(!draft.funds.length||draft.funds.length>200)throw Error('請確認基金持倉為 1 至 200 筆。');
+  for(const f of draft.funds){
+    for(const key of ['name','ccy'])f[key]=f[key].trim();
+    f.ccy=f.ccy.toUpperCase();
+    if(!['units','cost','costFx','nav','fx'].every(key=>Number.isFinite(f[key])))
+      throw Error('請填妥各檔基金的單位數、淨值與匯率。');
+  }
+  if(item.matchIndex<0&&draft.principal==='')throw Error('請填寫保貸金額，無貸款請填 0。');
+  if(draft.principal===0){
+    draft.apr=0;draft.openingInterest=0;draft.start=draft.asOf;draft.interestSnapshot=null;
+  }
+  if(draft.principal!==''&&draft.principal!==0){
+    if(!draft.start||draft.start>todayIso())throw Error('請選擇今天或更早的貸款計息起日。');
+    if(draft.openingInterest==='')draft.openingInterest=0;
+    const {error}=loanBalance(draft);
+    if(error)throw Error(error);
+  }
+  if(item.kgiStatement){
+    const snapshots=item.kgiStatement.funds.map(source=>{
+      const cost=draft.funds.find(f=>kgiFundKey(f.name,f.ccy)===kgiFundKey(source.name,source.ccy));
+      return cost?{...source,cost:cost.cost,costFx:cost.costFx}:null;
+    });
+    draft.statementFunds=snapshots.every(Boolean)?snapshots:undefined;
+    if(draft.valuationMode==='statement')draft.statementFingerprint=JSON.stringify(draft.funds);
+  }
+  const result=calculate(draft);
+  if(result.errors.length)throw Error(result.errors[0]);
+  draft.autoNav=true;
+  if(draft.valuationMode==='calculated')for(const f of draft.funds){f.navInput=f.nav;f.navInputDate=f.navDate;}
+  return draft;
+}
+async function commitPendingImport(){
+  if(!pendingImport||photoBusy||importSaving)return;
+  const item=pendingImport,updating=item.matchIndex>=0;
+  try{
+    const draft=prepareImport(item);
+    if(updating){
+      const updated=clone(item.target);
+      applyDraftToExisting(updated,draft);
+      policies[item.matchIndex]=updated;
+      selected=item.matchIndex;
+    }else{
+      if(draft.policyNo&&policies.some(policy=>policy.insurer===draft.insurer&&policy.policyNo===draft.policyNo))
+        throw Error('這個保單號碼已存在。如需匯入到既有保單，請取消後選取該保單，再使用「更新目前這張保單」。');
+      if(policies.length>=100)throw Error('保單數量已達 100 張上限。');
+      policies.push(normalizePolicy(draft));
+      selected=policies.length-1;
+    }
+  }catch(error){
+    $('confirmSummary').textContent=error.message;
+    return;
+  }
+  importSaving=true;
+  pendingImport=null;
+  $('photoGallery').replaceChildren();
+  $('photoPreview').hidden=true;
+  renderPendingPreview();
+  load();
+  const outcome=await saveNow();
+  importSaving=false;
+  refreshPendingTotals();
+  const message=updating?'已更新這張保單。':'已新增 1 張保單。';
+  $('ocrBadge').textContent=outcome.saved==='server'?'已儲存':'待寫入本機';
+  $('ocrBadge').className=outcome.saved==='server'?'badge':'badge warn';
+  $('photoStatus').textContent=outcome.saved==='server'?message:
+    message+(outcome.saved==='local'?'暫存在此瀏覽器。':'目前僅在此頁面。')+' 請按儲存保單修改重試。'+outcome.error;
+  if(outcome.saved==='server'){
+    switchTab('overview');
+    $('performanceCards').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+}
+function clearPendingImport(){
+  if(!pendingImport||photoBusy)return;
+  pendingImport=null;
+  renderPendingPreview();
+  $('photoGallery').replaceChildren();
+  $('photoPreview').hidden=true;
+  $('photo').value='';
+  $('photoStatus').textContent='已取消匯入，未變更任何保單。';
+  $('ocrBadge').textContent='本機 Vision 辨識就緒';
+  $('ocrBadge').className='badge';
+  $('toast').textContent='';
+}
+$('confirmImport').onclick=commitPendingImport;
+$('cancelImport').onclick=clearPendingImport;
+function transferKey(row){
+  return JSON.stringify([row.code,row.date,row.amount,row.currency,row.units,row.accumulatedUnits,row.nav,row.fx]);
+}
+function kgiFundCurrency(row){
+  return row.fundCurrency||(/美元|美金|月配美/.test(row.name)?'USD':row.fx===1?'TWD':'');
+}
+function kgiFundTotals(rows){
+  const groups=new Map();
+  for(const row of rows){
+    const code=row.code.trim().toUpperCase(),name=row.name.trim();
+    const ccy=kgiFundCurrency(row),currency=row.currency||'TWD';
+    const key=code&&name&&ccy?JSON.stringify([code,name,ccy,currency]):row;
+    if(!groups.has(key))groups.set(key,{code,name,ccy,currency,rows:[]});
+    groups.get(key).rows.push(row);
+  }
+  return [...groups.values()].map(group=>{
+    const valid=group.rows.every(row=>['amount','units','fx'].every(key=>Number.isFinite(row[key])&&row[key]>0));
+    if(!valid)return group;
+    const {amount,units,nativeAmount}=group.rows.reduce((total,row)=>({
+      amount:total.amount+row.amount,
+      units:total.units+row.units,
+      nativeAmount:total.nativeAmount+row.amount/row.fx
+    }),{amount:0,units:0,nativeAmount:0});
+    const latestDate=group.rows.reduce((date,row)=>row.date>date?row.date:date,'');
+    const latest=group.rows.filter(row=>row.date===latestDate);
+    const latestValue=key=>{
+      const values=new Set(latest.map(row=>row[key]));
+      return values.size===1?[...values][0]:undefined;
+    };
+    const accumulated=latestValue('accumulatedUnits');
+    return {...group,amount,units,nav:nativeAmount/units,fx:amount/nativeAmount,latestDate,
+      accumulated:accumulated>0?accumulated:undefined,latestNav:latestValue('nav'),latestFx:latestValue('fx')};
+  });
+}
+function kgiFundKey(name,ccy){
+  return JSON.stringify([name.normalize('NFKC').replace(/\s+/g,'').toUpperCase(),ccy]);
+}
+function renderKgiSummary(wrap,rows,holdings){
+  if(!rows.length)return;
+  const table=document.createElement('table');
+  table.innerHTML='<thead><tr><th>基金</th><th>交易筆數</th><th>轉入總金額</th><th>交易總單位</th><th>平均成本淨值</th><th>平均成本匯率</th><th>累積單位核對</th></tr></thead><tbody></tbody>';
+  if(holdings){
+    for(const label of ['最近轉入日期','交易圖累積單位','實際持有單位','單位差額（實際－累積）']){
+      const th=document.createElement('th');
+      th.textContent=label;
+      table.tHead.rows[0].append(th);
+    }
+  }
+  const quantity=new Intl.NumberFormat('zh-TW',{maximumFractionDigits:9});
+  const average=new Intl.NumberFormat('zh-TW',{minimumFractionDigits:4,maximumFractionDigits:8});
+  const format=(value,formatter)=>Number.isFinite(value)?formatter.format(value):'—';
+  for(const group of kgiFundTotals(rows)){
+    const {accumulated}=group;
+    const compare=group.rows.length>1&&Number.isFinite(accumulated)&&accumulated>0&&Number.isFinite(group.units);
+    const difference=accumulated-group.units;
+    const check=compare?Math.abs(difference)>0.00001?
+      '最新累積 '+quantity.format(accumulated)+'，相差 '+quantity.format(Math.abs(difference)):'相符':'—';
+    const tr=table.tBodies[0].insertRow();
+    [[group.code,group.name,group.ccy].filter(Boolean).join(' ')||'待填基金',group.rows.length,
+      Number.isFinite(group.amount)?money(group.amount,group.currency):'—',
+      format(group.units,quantity),format(group.nav,average),format(group.fx,average),check]
+      .forEach(value=>{tr.insertCell().textContent=value;});
+    if(holdings){
+      const holding=holdings.find(f=>kgiFundKey(f.name,f.ccy)===kgiFundKey(group.code+' '+group.name,group.ccy));
+      const delta=holding?Number((holding.units-accumulated).toFixed(9)):NaN;
+      [group.latestDate||'—',format(accumulated,quantity),holding?quantity.format(holding.units):'未列於持倉圖',
+        format(delta,quantity)].forEach(value=>{tr.insertCell().textContent=value;});
+    }
+  }
+  const scroller=document.createElement('div');scroller.className='table-wrap';scroller.append(table);
+  wrap.append(scroller);
+}
+function collectKgiTransfers(item,rec){
+  const rows=new Map((item.kgiRows||[]).map(row=>[transferKey(row),row]));
+  for(const row of rec.transfers)rows.set(transferKey(row),row);
+  item.kgiRows=[...rows.values()];
+}
+function fillKgiHoldingDraft(item){
+  if(item.kgiStatement){
+    const {draft,kgiStatement}=item;
+    const groups=kgiFundTotals(item.kgiRows||[]);
+    const funds=kgiStatement.funds.map(source=>{
+      const key=kgiFundKey(source.name,source.ccy);
+      const group=groups.find(g=>kgiFundKey(g.code+' '+g.name,g.ccy)===key);
+      const previous=draft.funds.find(f=>kgiFundKey(f.name,f.ccy)===key);
+      return {...source,cost:group?.nav??previous?.cost??'',costFx:group?.fx??previous?.costFx??''};
+    });
+    mergeRecognizedIntoPolicy(draft,{...kgiStatement,funds},true);
+    if(funds.every(f=>Number.isFinite(f.cost)&&Number.isFinite(f.costFx))&&
+       (kgiStatement.reportedTotal==null||funds.reduce((sum,f)=>sum+f.reported,0)===kgiStatement.reportedTotal))
+      draft.valuationMode='statement';
+    return;
+  }
+  if(!item.kgiRows?.length)return;
+  const {draft,kgiRows}=item,snapshotFunds=[...draft.funds];
+  item.kgiHints=new Map();
+  for(const group of kgiFundTotals(kgiRows)){
+    const name=group.code+' '+group.name,ccy=group.ccy;
+    if(snapshotFunds.some(f=>f.name.trim().split(/\s+/)[0]===group.code&&(!ccy||f.ccy===ccy)))continue;
+    const fund={name,ccy,units:group.accumulated??group.units??'',cost:group.nav??'',costFx:group.fx??'',
+      nav:group.latestNav??'',fx:group.latestFx??'',navDate:group.latestDate||'',
+      fxDate:group.latestDate||'',sourceFormat:'kgi-transfer'};
+    draft.funds.push(fund);
+    const source=group.accumulated?'單位取最新累積':'單位暫以轉入合計';
+    const difference=group.accumulated&&Math.abs(group.accumulated-group.units)>0.00001?'，與轉入合計有差':'';
+    item.kgiHints.set(fund,`${group.latestDate||'交易日期待補'}｜${source}${difference}`);
+  }
+  if(item.kgiHints.size)markDraftEdited(item);
+}
+async function handlePhotoFiles(fileList){
+  const files=Array.from(fileList||[]);
+  if(!files.length||photoBusy||importSaving)return;
+  switchTab('holdings');
+  if(pendingImport){
+    $('photo').value='';
+    $('photoStatus').textContent='請先確認或取消目前這張保單，再匯入下一張。';
+    showPendingHoldings();
+    return;
+  }
+  const mode=$('importMode').value,index=selected;
+  const invalid=files.find(f=>!f.type.startsWith('image/')||f.size>15*1024*1024);
+  if(invalid){$('photoStatus').textContent=`檔案 ${invalid.name} 不是有效圖片或超過 15 MB 上限。`;return;}
+  photoBusy=true;
+  $('confirmImport').disabled=true;
+  $('photoStatus').textContent=`正在辨識 ${files.length} 張保單圖片並自動填入...`;
+  $('ocrBadge').textContent='辨識處理中...';
+  $('ocrBadge').className='badge warn';
+  const readDataUrl=file=>new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve({name:file.name,dataUrl:r.result});r.onerror=()=>reject(new Error('讀取圖片失敗'));r.readAsDataURL(file);});
+  try{
+    const images=await Promise.all(files.map(readDataUrl));
+    $('photoPreview').src=images[0].dataUrl;
+    $('photoPreview').hidden=false;
+    const endpoints=[];
+    if(location.protocol.startsWith('http'))endpoints.push('/api/ocr');
+    endpoints.push('http://127.0.0.1:8765/api/ocr');
+    let resp=null,lastErr=null;
+    for(const url of endpoints){
+      try{
+        const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({images})});
+        resp=await r.json();
+        if(r.ok&&resp.ok)break;
+        lastErr=new Error(resp.error||'辨識服務回傳錯誤');
+      }catch(e){lastErr=e;}
+    }
+    if(!resp||!resp.ok)throw lastErr||new Error('無法連線至本機 OCR 辨識服務（127.0.0.1:8765）');
+    const gallery=$('photoGallery');
+    gallery.replaceChildren();
+    const usable=res=>res.ok&&(res.policy?.funds?.length||res.policy?.transfers?.length);
+    const recognized=resp.results.filter(usable).map(res=>res.policy);
+    const item=startImport(recognized,mode,index);
+    let okCount=0;
+    resp.results.forEach((res,idx)=>{
+      const card=document.createElement('div');
+      card.className='shot-card';
+      const img=document.createElement('img');
+      img.src=images[idx].dataUrl;
+      img.alt=res.name||`圖片 ${idx+1}`;
+      card.append(img);
+      const title=document.createElement('strong');
+      title.textContent=res.name||`圖片 ${idx+1}`;
+      card.append(title);
+      const imageName=res.name||files[idx].name;
+      if(usable(res)){
+        const rec=res.policy;
+        appendRecognizedImage(item,rec,imageName);
+        okCount++;
+        const meta=document.createElement('div');
+        meta.className='meta';
+        const sumVal=(rec.funds||[]).reduce((a,f)=>a+(Number(f.reported)||0),0);
+        meta.textContent=rec.transfers?.length?`凱基人壽｜辨識 ${rec.transfers.length} 筆歷史轉入紀錄`:`${rec.client||'客戶未辨識'}｜${rec.product||'商品未辨識'}｜辨識 ${rec.funds.length} 檔基金（帳戶合計 ${rec.currency||''} ${sumVal.toLocaleString('zh-TW')}）`;
+        card.append(meta);
+        for(const warning of res.warnings||[]){
+          const note=document.createElement('p');
+          note.className='sub';
+          note.textContent=warning;
+          card.append(note);
+        }
+        const flag=document.createElement('span');
+        flag.className='badge warn';
+        flag.textContent='待確認';
+        card.append(flag);
+      }else{
+        const err=document.createElement('div');
+        err.className='meta';
+        err.style.color='var(--red)';
+        err.textContent='圖片辨識失敗：'+((res.warnings&&res.warnings[0])||res.error||'請確認圖片清晰度');
+        const manual=document.createElement('button');
+        manual.type='button';manual.className='btn';manual.textContent='依圖片手動填寫';
+        manual.onclick=()=>{
+          if(photoBusy||importSaving||pendingImport&&pendingImport!==item)return;
+          if(!item.images.includes(imageName))item.images.push(imageName);
+          pendingImport=item;
+          manual.disabled=true;
+          renderPendingPreview();
+          showPendingHoldings();
+        };
+        card.append(err,manual);
+      }
+      gallery.append(card);
+    });
+    if(okCount){
+      fillKgiHoldingDraft(item);
+      pendingImport=item;
+    }
+    renderPendingPreview();
+    $('ocrBadge').textContent=okCount===files.length?`成功辨識 ${okCount} 張圖片`:`部分完成（${okCount}/${files.length} 張）`;
+    $('ocrBadge').className='badge '+(okCount===files.length?'':'warn');
+    $('photoStatus').textContent=okCount?`已辨識 ${okCount}／${files.length} 張圖片，合併為 1 張保單。請核對下方預覽。`:'未辨識出基金明細，可依圖片手動填寫。';
+    $('toast').textContent=okCount?'辨識完成，等待確認':'';
+    if(okCount)showPendingHoldings();
+  }catch(err){
+    renderPendingPreview();
+    $('ocrBadge').textContent='辨識失敗';
+    $('ocrBadge').className='badge danger';
+    $('photoStatus').textContent='圖片自動辨識失敗：'+(err.message||err);
+  }finally{
+    photoBusy=false;
+    $('photo').value='';
+    $('confirmImport').disabled=!pendingImport||importSaving;
+  }
+}
+function showPendingHoldings(){
+  $('pendingTitle').focus({preventScroll:true});
+  $('pendingPreview').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('photo').onchange=()=>handlePhotoFiles($('photo').files);
+document.addEventListener('paste',event=>{
+  const images=Array.from(event.clipboardData?.files||[]).filter(file=>file.type.startsWith('image/'));
+  if(!images.length)return;
+  event.preventDefault();
+  handlePhotoFiles(images);
+});
+const fundReturnFormat=new Intl.NumberFormat('zh-TW',{
+  style:'percent',signDisplay:'exceptZero',minimumFractionDigits:2,maximumFractionDigits:2
+});
+function renderFeed(){
+  const rows=$('feedRows');if(!rows)return;rows.replaceChildren();
+  const p=policies[selected]||imported();
+  const isStatement=p.valuationMode==='statement';
+  const funds=currentValuation(p).funds;
+  const snapshotFunds=p.statementOutdated?[]:(p.statementFunds||[]);
+  const errs=Object.values(dailyFeed.runs||{}).flatMap(x=>x.errors||[]);
+  const failedCodes=new Set(errs.map(error=>error.code));
+  let matchedCount=0;
+  funds.forEach(f=>{
+    const code=fundRoute(f);
+    const q=quoteFor(f);
+    if(q)matchedCount++;
+    const tr=document.createElement('tr');
+    const averageNav=Number.isFinite(f.cost)&&f.cost>0&&f.ccy?`${f.cost.toFixed(4)} ${f.ccy}`:'—';
+    const liveNav=q?`${q.nav.toFixed(4)} ${q.currency}`:'—';
+    const usingLive=p.valuationMode==='live'&&q&&q.nav===f.nav&&q.nav_date===f.navDate;
+    const awaitingUpdate=q||(dailyFeed.registered?.[code]===f.ccy&&!failedCodes.has(code));
+    const statusText=usingLive?'最新淨值':awaitingUpdate?'尚未更新':'資料待查詢';
+    const value=isStatement?f.reported:pendingFundValue(p,f);
+    const cost=holdingCost(f,isStatement);
+    const returnRate=(value-cost)/cost;
+    const returnText=f.units>0&&value>=0&&cost>0&&Number.isFinite(returnRate)?fundReturnFormat.format(returnRate):'—';
+    const identity=fundIdentity(f.name);
+    const vals=[identity.code||'—',identity.title,averageNav,liveNav,q?.nav_date||'—',q?.source||'—',returnText,statusText];
+    vals.forEach((v,i)=>{
+      const td=document.createElement('td');
+      if(i===5&&q){
+        const a=document.createElement('a');a.href=q.source_url;a.target='_blank';a.rel='noopener';a.textContent=v;td.append(a);
+      }else td.textContent=v;
+      tr.append(td);
+    });
+    rows.append(tr);
+  });
+  if($('toggleValuationBtn')){
+    $('toggleValuationBtn').textContent=isStatement||!snapshotFunds.length?'🔄 切換為最新公開淨值重算':'📷 切換回看照片原始現值';
+    $('toggleValuationBtn').disabled=!funds.length;
+  }
+  const attempted=dailyFeed.last_attempt;
+  const modeLabel=p.valuationMode==='statement'?'回看照片原始持倉與現值（與截圖數字完全一致）':(p.valuationMode==='live'?'套用最近取得的公開淨值':'依手動輸入數值重新估算');
+  $('updateSummary').textContent=navMessage||(attempted?`最近公開淨值檢查：${new Date(attempted).toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false})}（台北時間），此保單已對應 ${matchedCount}／${funds.length} 檔公開淨值。`:'尚未執行首次抓取。')+` 目前估值依據：【${modeLabel}】。`;
+  const names=new Map(funds.map(f=>[fundRoute(f),f.name]));
+  $('feedErrors').textContent=errs.filter(x=>!x.code.startsWith('MDJ')||names.has(x.code))
+    .map(x=>(names.get(x.code)||x.code)+'：'+x.error).join('；');
+  $('feedErrors').hidden=!$('feedErrors').textContent;
+}
+if($('toggleValuationBtn'))$('toggleValuationBtn').onclick=()=>{
+  const p=policies[selected];if(!p)return;
+  if(p.valuationMode==='statement'){
+    p.autoNav=true;
+    p.valuationMode='live';
+    applyLiveQuotes(p,true);
+  }else if(p.statementFunds&&!p.statementOutdated){
+    p.autoNav=false;
+    p.valuationMode='statement';
+    p.funds=clone(p.statementFunds);
+    p.statementFingerprint=JSON.stringify(p.funds);
+  }else{
+    p.autoNav=true;
+    p.valuationMode='live';
+    applyLiveQuotes(p,true);
+  }
+  if($('valuationMode'))$('valuationMode').value=p.valuationMode;
+  fundRows();render();scheduleSave();
+};
+
+const flowLabels={contribution:'加碼',withdrawal:'提款',distribution:'已領現金配息'};
+const toCents=value=>Math.round(value*100);
+const fromCents=value=>value/100;
+function validCashAmount(value,allowZero=false){
+  return Number.isFinite(value)&&Number.isSafeInteger(toCents(value))&&(allowZero?value>=0:value>0)&&
+    Math.abs(value-fromCents(toCents(value)))<1e-8;
+}
+const flowDateControl=pendingInput(todayIso(),'date',()=>{},{'aria-label':'款項日期'});
+$('capitalFlowDate').append('款項日期',flowDateControl);
+function readDateControl(control){
+  const input=control.querySelector('input');
+  return dateControls.get(input).hasPendingSelection()?'':input.value;
+}
+
+const transferDateControl=pendingInput(todayIso(),'date',event=>{
+  for(const entry of transferInEntries){
+    if(entry.defaultDate){
+      const input=entry.date.querySelector('input');
+      input.value=event.target.value;
+      dateControls.get(input)();
+    }
+  }
+},{'aria-label':'轉出日期'});
+$('fundTransferDate').append(transferDateControl);
+let transferOutEntries=[],transferInEntries=[],fundTransferSaving=false;
+let transferCurrency='';
+const transferOutFx={};
+const transferDateQuotes=new Map();
+const transferNumber=value=>Number(value).toLocaleString('zh-TW',{maximumFractionDigits:10});
+
+function transferDateFx(from,to,date){
+  if(!/^[A-Z]{3}$/.test(from)||!(/^[A-Z]{3}$/.test(to))||!Number.isFinite(dayNumber(date))||date>todayIso())
+    return {status:'invalid'};
+  if(from===to)return {status:'found',rate:1,date};
+  const key=[from,to,date].join('|');
+  const previous=transferDateQuotes.get(key);
+  if(previous&&(!previous.retryAfter||Date.now()<previous.retryAfter))return previous;
+  const quote={status:'pending'};
+  transferDateQuotes.set(key,quote);
+  (async()=>{
+    try{
+      const response=await fetch('https://api.frankfurter.dev/v2/rate/'+from+'/'+to+'?date='+date,
+        {credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(8000)});
+      if(response.status!==404&&!response.ok)throw Error('匯率來源暫時無法使用');
+      const data=response.ok?await response.json():null;
+      if(data?.date===date&&data.base===from&&data.quote===to&&Number.isFinite(data.rate)&&data.rate>0){
+        Object.assign(quote,{status:'found',rate:data.rate,date});
+      }else{
+        quote.status='missing';
+      }
+      if(date===todayIso())quote.retryAfter=Date.now()+30*60*1000;
+    }catch{
+      Object.assign(quote,{status:'failed',retryAfter:Date.now()+60*1000});
+    }
+    renderTransferTotals();
+  })();
+  return quote;
+}
+
+function fillTransferDateFx(input,note,state,from,to,date,enabled=true){
+  const context=[from,to,date].join('|');
+  if(context!==state.context){
+    state.context=context;
+    state.edited=false;
+    input.value='';
+  }
+  const sameCurrency=from===to;
+  const quote=enabled?transferDateFx(from,to,date):{status:'invalid'};
+  input.readOnly=sameCurrency;
+  if(!state.edited||sameCurrency)input.value=quote.status==='found'?quote.rate:'';
+  if(sameCurrency&&quote.status==='found')note.textContent='同幣別，匯率為 1。';
+  else if(quote.status==='found')note.textContent='Frankfurter · '+quote.date+(state.edited?'（採手填值）':'');
+  else if(quote.status==='pending')note.textContent='正在查詢 '+date+' 匯率…';
+  else if(quote.status==='missing')note.textContent=date+' 沒有當日報價，可手填。';
+  else if(quote.status==='failed')note.textContent='匯率查詢失敗，可手填。';
+  else note.textContent='';
+  return state.edited?'manual':quote.status==='found'?(sameCurrency?'same-currency':'Frankfurter'):null;
+}
+
+function updateTransferCurrencies(){
+  const currencies=new Set(['TWD','USD','EUR','JPY','CNY','HKD','GBP','AUD','CAD','NZD','CHF','SGD','ZAR',
+    ...marketFx.keys(),...policies[selected].funds.map(fund=>fund.ccy),policies[selected].currency]);
+  $('transferCurrencies').replaceChildren(...[...currencies].sort().map(currency=>{
+    const option=document.createElement('option');
+    option.value=currency;
+    return option;
+  }));
+}
+
+function addTransferIn(){
+  const item=document.createElement('div');
+  item.className='transfer-item';
+  const controls=document.createElement('div');
+  controls.className='transfer-in-fields';
+  const identityRow=document.createElement('div'),holdingRow=document.createElement('div'),fxRow=document.createElement('div');
+  identityRow.className='transfer-in-row transfer-in-identity';
+  holdingRow.className=fxRow.className='transfer-in-row';
+  controls.append(identityRow,holdingRow,fxRow);
+  const fields={};
+  for(const [row,key,label,type,value] of [
+    [identityRow,'code','基金代號','text',''],[identityRow,'name','基金名稱','text',''],
+    [holdingRow,'ccy','基金幣別','text',transferCurrency],[holdingRow,'nav','成交淨值','number',''],
+    [holdingRow,'units','股數／單位數','number',''],[fxRow,'fx','成交匯率','number','1'],
+    [fxRow,'referenceFx','轉入日參考匯率','number','']
+  ]){
+    const wrapper=document.createElement('label'),input=document.createElement('input');
+    input.type=type;
+    input.value=value;
+    if(type==='number'){input.step='any';input.min='0';input.inputMode='decimal';}
+    else input.maxLength=key==='name'?160:key==='code'?40:3;
+    if(key==='ccy')input.setAttribute('list','transferCurrencies');
+    fields[key]=input;
+    wrapper.append(label,input);
+    row.append(wrapper);
+  }
+  const date=pendingInput(transferDateControl.querySelector('input').value,'date',()=>{
+    entry.defaultDate=false;
+  },{'aria-label':'轉入日期'});
+  const dateField=pendingLabel('轉入日期',date);
+  dateField.className='transfer-in-label';
+  holdingRow.append(dateField);
+  const fxPair=document.createElement('span'),referencePair=document.createElement('span');
+  fxPair.className=referencePair.className='transfer-fx-pair';
+  fields.fx.before(fxPair);
+  fields.referenceFx.before(referencePair);
+  const referenceNote=document.createElement('span');
+  referenceNote.className='sub';
+  referenceNote.setAttribute('aria-live','polite');
+  fields.referenceFx.after(referenceNote);
+  const output=document.createElement('output'),metric=document.createElement('div');
+  const remove=document.createElement('button');
+  remove.type='button';
+  remove.className='btn';
+  remove.textContent='移除這筆轉入';
+  metric.className='transfer-in-label';
+  metric.append('轉入現值',output);
+  fxRow.append(metric);
+  item.append(remove,controls);
+  const entry={item,fields,output,date,fxPair,referencePair,referenceNote,referenceState:{},defaultCurrency:true,defaultDate:true};
+  transferInEntries.push(entry);
+  $('transferInRows').append(item);
+  remove.onclick=()=>{
+    transferInEntries=transferInEntries.filter(row=>row!==entry);
+    item.remove();
+    renderTransferTotals();
+  };
+  renderTransferTotals();
+}
+
+function resetFundTransfer(policy){
+  transferOutEntries=[];
+  transferInEntries=[];
+  transferCurrency=policy.currency;
+  transferOutFx.context='';
+  transferOutFx.edited=false;
+  updateTransferCurrencies();
+  $('transferOutRows').replaceChildren();
+  $('transferInRows').replaceChildren();
+  $('transferActual').value='';
+  $('transferInMode').value='auto';
+  $('transferInActual').value='';
+  $('fundTransferStatus').textContent='';
+  const input=transferDateControl.querySelector('input');
+  input.value=todayIso();
+  dateControls.get(input)();
+  addTransferIn();
+}
+
+function renderFundTransfer(policy){
+  const rows=policy.funds.filter(fund=>Number(fund.units)>0);
+  const signature=fund=>JSON.stringify([fund.name,fund.ccy,fund.nav,fund.units,currentHolding(fund,policy.currency).fx,policy.currency]);
+  if(rows.length!==transferOutEntries.length||rows.some((fund,i)=>
+    fund!==transferOutEntries[i].fund||signature(fund)!==transferOutEntries[i].signature)){
+    const checked=new Set(transferOutEntries.filter(row=>row.checkbox.checked).map(row=>row.fund));
+    transferOutEntries=rows.map(fund=>{
+      const item=document.createElement('div'),label=document.createElement('label');
+      const checkbox=document.createElement('input'),values=document.createElement('dl');
+      item.className='transfer-item';
+      label.className='transfer-select';
+      checkbox.type='checkbox';
+      checkbox.checked=checked.has(fund);
+      label.append(checkbox,fund.name||'未填基金名稱');
+      values.className='transfer-metrics';
+      const {fx}=currentHolding(fund,policy.currency);
+      const value=fund.units*fund.nav*fx;
+      checkbox.disabled=!fund.name.trim()||!/^[A-Z]{3}$/.test(fund.ccy)||!(fund.nav>0);
+      if(checkbox.disabled)checkbox.checked=false;
+      for(const [title,valueText] of [
+        ['淨值',fund.nav>0?transferNumber(fund.nav)+' '+fund.ccy:'—'],['股數／單位數',transferNumber(fund.units)],
+        ['目前估值匯率',fx>0?transferNumber(fx):'—'],['現值',value>0?money(value,policy.currency):'—']
+      ]){
+        const pair=document.createElement('div'),name=document.createElement('dt'),amount=document.createElement('dd');
+        name.textContent=title;
+        amount.textContent=valueText;
+        pair.append(name,amount);
+        values.append(pair);
+      }
+      item.append(label,values);
+      return {fund,checkbox,item,signature:signature(fund)};
+    });
+    $('transferOutRows').replaceChildren(...transferOutEntries.map(row=>row.item));
+  }
+  if(!rows.length)$('transferOutRows').textContent='此保單目前沒有可轉出的持倉。';
+  const records=(policy.transfers||[]).filter(record=>Array.isArray(record.outgoing)&&Array.isArray(record.incoming));
+  $('fundTransferHistory').hidden=!records.length;
+  $('fundTransferRecords').replaceChildren(...records.slice().reverse().map(record=>{
+    const li=document.createElement('li');
+    const dates=record.outDate&&Array.isArray(record.inDates)
+      ?'轉出 '+record.outDate+'｜轉入 '+[...new Set(record.inDates)].sort().join('、'):record.lastDate;
+    li.textContent=dates+'｜'+record.outgoing.map(f=>f.name).join('、')+' → '+
+      record.incoming.map(f=>f.name).join('、')+'｜'+money(record.amount,policy.currency)+
+      (record.settlementCurrency&&record.settlementCurrency!==policy.currency
+        ?'（成交 '+money(record.settlementAmount,record.settlementCurrency)+'）':'');
+    return li;
+  }));
+  renderTransferTotals();
+}
+
+function renderTransferTotals(){
+  const policy=policies[selected];
+  const outgoing=transferOutEntries.filter(row=>row.checkbox.checked).map(row=>row.fund);
+  const currencies=[...new Set(outgoing.map(fund=>fund.ccy))].sort();
+  const settlement=currencies.length===1?currencies[0]:policy.currency;
+  const mode=$('transferInMode'),actualIn=$('transferInActual'),policyFx=$('transferPolicyFx');
+  const actual=$('transferActual');
+  if(settlement!==transferCurrency){
+    if(transferCurrency){actual.value='';actualIn.value='';}
+    transferCurrency=settlement;
+    transferInEntries.forEach(entry=>{
+      if(entry.defaultCurrency)entry.fields.ccy.value=settlement;
+      entry.fields.fx.value=entry.fields.ccy.value.trim().toUpperCase()===settlement?'1':'';
+    });
+  }
+  $('transferOutCurrencies').textContent=currencies.join('、')||'—';
+  const settlementLabel='（'+settlement+'）';
+  $('transferSettlementCurrency').textContent=settlementLabel;
+  $('transferIncomingCurrency').textContent=settlementLabel;
+  const date=transferDateControl.querySelector('input').value;
+  $('transferPolicyFxField').hidden=!outgoing.length;
+  $('transferPolicyFxPair').textContent=settlement+' → '+policy.currency;
+  const settlementFxSource=fillTransferDateFx(policyFx,$('transferPolicyFxNote'),transferOutFx,
+    settlement,policy.currency,date,Boolean(outgoing.length));
+  const settlementFx=policyFx.valueAsNumber;
+  const estimate=outgoing.reduce((sum,fund)=>{
+    const quote=transferDateFx(fund.ccy,settlement,date);
+    return quote.status==='found'?sum+toCents(fund.units*fund.nav*quote.rate):NaN;
+  },0);
+  const amount=actual.value===''&&!actual.validity.badInput?estimate:
+    validCashAmount(actual.valueAsNumber)?toCents(actual.valueAsNumber):NaN;
+  const incoming=transferInEntries.map(entry=>{
+    const {fields,output}=entry;
+    const code=fields.code.value.trim().toUpperCase(),name=fields.name.value.trim();
+    const ccy=fields.ccy.value.trim().toUpperCase(),units=fields.units.valueAsNumber;
+    const nav=fields.nav.valueAsNumber,fx=fields.fx.valueAsNumber;
+    const inDate=readDateControl(entry.date);
+    const chosenDate=entry.date.querySelector('input').value;
+    entry.fxPair.textContent=ccy?'（'+ccy+' → '+settlement+'）':'';
+    entry.referencePair.textContent=ccy?'（'+ccy+' → '+policy.currency+'）':'';
+    const referenceFxSource=fillTransferDateFx(fields.referenceFx,entry.referenceNote,entry.referenceState,
+      ccy,policy.currency,chosenDate,Boolean(outgoing.length));
+    const referenceFx=fields.referenceFx.valueAsNumber;
+    const cents=toCents(units*nav*fx);
+    const validAmount=units>0&&nav>0&&fx>0&&Number.isSafeInteger(cents)&&cents>0;
+    output.textContent=validAmount?money(fromCents(cents),settlement):'—';
+    return {name:code+' '+name,ccy,units,nav,fx,cents,inDate,referenceFx,referenceFxSource,
+      valid:validAmount&&/^[A-Z0-9][A-Z0-9.-]*$/.test(code)&&!!name&&/^[A-Z]{3}$/.test(ccy)&&(ccy!==settlement||fx===1)};
+  });
+  const total=incoming.reduce((sum,fund)=>sum+(Number.isSafeInteger(fund.cents)&&fund.cents>0?fund.cents:0),0);
+  actualIn.readOnly=mode.value==='auto';
+  if(actualIn.readOnly)actualIn.value=Number.isSafeInteger(total)&&total>0?fromCents(total).toFixed(2):'';
+  const receivedAmount=actualIn.readOnly?total:
+    validCashAmount(actualIn.valueAsNumber)?toCents(actualIn.valueAsNumber):NaN;
+  const amountText=cents=>Number.isSafeInteger(cents)?money(fromCents(cents),settlement):'—';
+  $('transferOutTotal').textContent=amountText(estimate);
+  $('transferInTotal').textContent=amountText(total);
+  $('transferDifference').textContent=amountText(amount-receivedAmount);
+  $('saveFundTransfer').disabled=fundTransferSaving||!outgoing.length||!incoming.length;
+  return {outgoing,incoming,estimate,amount,total,receivedAmount,settlement,settlementFx,settlementFxSource};
+}
+
+$('fundTransferForm').addEventListener('input',event=>{
+  if(event.target===$('transferPolicyFx'))transferOutFx.edited=event.target.value!==''||event.target.validity.badInput;
+  const referenceEntry=transferInEntries.find(row=>row.fields.referenceFx===event.target);
+  if(referenceEntry)referenceEntry.referenceState.edited=event.target.value!==''||event.target.validity.badInput;
+  const entry=transferInEntries.find(row=>row.fields.ccy===event.target);
+  if(entry){
+    entry.defaultCurrency=false;
+    const {ccy,fx}=entry.fields;
+    if(ccy.value.trim().toUpperCase()===transferCurrency)fx.value='1';
+    else if(fx.value==='1')fx.value='';
+  }
+  renderTransferTotals();
+});
+$('addTransferIn').onclick=()=>{
+  if(transferInEntries.length>=200)return;
+  addTransferIn();
+  transferInEntries.at(-1).fields.code.focus();
+};
+$('fundTransferForm').onsubmit=async event=>{
+  event.preventDefault();
+  if(fundTransferSaving)return;
+  const policy=policies[selected],status=$('fundTransferStatus');
+  const {outgoing,incoming,estimate,amount,total,receivedAmount,settlement,settlementFx,settlementFxSource}=renderTransferTotals();
+  const outDate=readDateControl(transferDateControl);
+  const latestTransfer=(policy.transfers||[]).reduce((latest,entry)=>entry.lastDate>latest?entry.lastDate:latest,'');
+  const today=todayIso();
+  if(!Number.isFinite(dayNumber(outDate))||outDate>today||outDate<latestTransfer){
+    status.textContent='請確認轉出日期。日期須為今天或更早，且不得早於上一筆轉換完成日。';return;
+  }
+  if(!outgoing.length||!incoming.length||incoming.some(row=>!row.valid)){
+    status.textContent='請勾選轉出基金，並填妥每筆轉入的代號、名稱、幣別、正數股數、淨值及匯率。同幣別匯率請填 1。';return;
+  }
+  if(incoming.some(row=>!Number.isFinite(dayNumber(row.inDate))||row.inDate<outDate||row.inDate>today)){
+    status.textContent='各筆轉入日期須介於轉出日期與今天之間。';return;
+  }
+  if(incoming.some(row=>!Number.isFinite(row.referenceFx)||row.referenceFx<=0)){
+    status.textContent='請等候轉入日參考匯率，或手填有效的當日匯率。';return;
+  }
+  if(!Number.isSafeInteger(amount)||amount<=0||amount!==receivedAmount||!Number.isSafeInteger(total)){
+    status.textContent='請核對實際轉出與轉入金額，兩者須為相同的正數。';return;
+  }
+  const policyCents=Math.round(receivedAmount*settlementFx);
+  if(!(settlementFx>0)||!Number.isSafeInteger(policyCents)||policyCents<=0){
+    status.textContent='請填寫有效的保單入帳換算匯率。';return;
+  }
+  const remaining=policy.funds.filter(fund=>!outgoing.includes(fund));
+  if(remaining.length+incoming.length>200){status.textContent='每張保單最多可保留 200 筆基金持倉。';return;}
+  const cost=outgoing.reduce((sum,fund)=>sum+holdingCost(fund,policy.valuationMode==='statement'),0);
+  if(!Number.isFinite(cost)||cost<0){status.textContent='請先補齊轉出基金的成本資料。';return;}
+  let allocated=0,weighted=0;
+  const received=incoming.map(({name,ccy,units,nav,fx,cents,inDate,referenceFx})=>{
+    weighted+=cents;
+    const through=Math.round(policyCents*(weighted/total));
+    const costBasis=fromCents(through-allocated);
+    allocated=through;
+    const costFx=ccy===policy.currency?1:fx*settlementFx;
+    return {name,ccy,units,nav,fx:referenceFx,navDate:inDate,fxDate:inDate,cost:nav,costFx,
+      costBasis,sourceFormat:'transfer'};
+  });
+  if(received.some(fund=>!Number.isFinite(fund.costFx)||fund.costFx<=0)){
+    status.textContent='入帳換算匯率超出可用範圍。';return;
+  }
+  const policyAmount=fromCents(policyCents),estimatedPolicyCents=Math.round(estimate*settlementFx);
+  const inDates=incoming.map(fund=>fund.inDate);
+  const lastDate=inDates.reduce((latest,date)=>date>latest?date:latest,outDate);
+  (policy.transfers??=[]).push({
+    lastDate,outDate,inDates,amount:policyAmount,estimate:Number.isSafeInteger(estimatedPolicyCents)?fromCents(estimatedPolicyCents):null,
+    pending:0,realized:policyAmount-cost,outgoing:clone(outgoing),incoming:clone(received),
+    settlementCurrency:settlement,settlementAmount:fromCents(receivedAmount),settlementFx,settlementFxSource,
+    incomingTradeRates:incoming.map(fund=>fund.fx),
+    incomingReferenceSources:incoming.map(fund=>fund.referenceFxSource)
+  });
+  policy.funds=[...remaining,...received];
+  if(policy.statementFunds)policy.statementOutdated=true;
+  policy.valuationMode='calculated';
+  $('valuationMode').value=policy.valuationMode;
+  if(dayNumber(lastDate)>dayNumber(policy.asOf)){
+    policy.asOf=lastDate;
+    $('asOf').value=lastDate;
+    dateControls.get($('asOf'))();
+  }
+  fundTransferSaving=true;
+  fundRows();
+  resetFundTransfer(policy);
+  render();
+  status.textContent='正在儲存基金轉換…';
+  try{
+    const result=await saveNow();
+    if(policies[selected]===policy)status.textContent=result.saved==='server'
+      ?'基金轉換已儲存，持倉及保單現值已更新。'
+      :'持倉已更新，存檔尚未完成。請用「儲存變更」重試。';
+  }finally{
+    fundTransferSaving=false;
+    renderTransferTotals();
+  }
+};
+
+$('initialInvestment').oninput=()=>{
+  const input=$('initialInvestment');
+  if(input.value!==''&&!validCashAmount(input.valueAsNumber,true)){
+    $('policyProfitNote').textContent='初始投入需為非負數，最多兩位小數。';return;
+  }
+  policies[selected].initialInvestment=input.value===''?'':input.valueAsNumber;
+  render();scheduleSave();
+};
+$('initialInvestmentDate').oninput=()=>{
+  const input=$('initialInvestmentDate'),policy=policies[selected];
+  if(Number.isFinite(dayNumber(input.value))&&input.value<=todayIso()){
+    policy.initialInvestmentDate=input.value;
+    scheduleSave();
+  }else{
+    input.value=policy.initialInvestmentDate||'';
+    dateControls.get(input)();
+    $('policyProfitNote').textContent='請選擇今天或更早的初始投入日期。';
+  }
+};
+$('capitalFlowForm').onsubmit=event=>{
+  event.preventDefault();
+  const policy=policies[selected],date=readDateControl(flowDateControl),amount=$('capitalFlowAmount').valueAsNumber;
+  const status=$('capitalFlowStatus');
+  if(!date||!Number.isFinite(dayNumber(date))||date>todayIso()){status.textContent='請選擇今天或更早的款項日期並按「確定」。';return;}
+  if(!validCashAmount(amount)){status.textContent='請填入大於 0 且最多兩位小數的金額。';return;}
+  (policy.capitalFlows??=[]).push({date,amount,type:$('capitalFlowType').value});
+  $('capitalFlowAmount').value='';
+  status.textContent=date>policy.asOf?'已新增。計算截止日到達該日期後才會計入損益。':'已新增款項。';
+  render();saveNow();
+};
+function loadCapital(policy){
+  $('initialInvestment').value=policy.initialInvestment??'';
+  const initialDate=$('initialInvestmentDate');
+  initialDate.value=policy.initialInvestmentDate??'';
+  dateControls.get(initialDate)();
+  $('capitalFlowStatus').textContent='';
+  $('capitalFlowAmount').value='';
+  const input=flowDateControl.querySelector('input');
+  input.value=todayIso();
+  dateControls.get(input)();
+}
+function policyPerformance(policy,result){
+  const initial=policy.initialInvestment;
+  const flows=(policy.capitalFlows||[]).filter(flow=>flow.date<=policy.asOf);
+  const total=type=>flows.filter(flow=>flow.type===type).reduce((sum,flow)=>sum+flow.amount,0);
+  const distributions=Number(policy.distributions)+total('distribution');
+  const ready=Number.isFinite(initial)&&initial>0&&!result.errors.length;
+  const without=ready?result.value+total('withdrawal')-initial-total('contribution'):NaN;
+  return {initial,distributions,without,withIncome:without+distributions};
+}
+function maintenanceLevel(value){
+  return value<=30?'low':value<66?'medium':'high';
+}
+const accountValue=$('accountValue');
+function fitAccountValue(){
+  accountValue.style.fontSize='';
+  const width=accountValue.clientWidth;
+  if(width>2&&accountValue.scrollWidth>width){
+    const base=parseFloat(getComputedStyle(accountValue).fontSize);
+    accountValue.style.fontSize=`${Math.floor(base*(width-2)/accountValue.scrollWidth*10)/10}px`;
+  }
+}
+new ResizeObserver(()=>requestAnimationFrame(fitAccountValue))
+  .observe(accountValue.closest('.account-value-card'));
+document.fonts.ready.then(fitAccountValue);
+function renderPerformance(policy,result){
+  const perf=policyPerformance(policy,result);
+  const amount=value=>Number.isFinite(value)?money(value,policy.currency):'—';
+  const rate=value=>Number.isFinite(value)&&perf.initial>0?(value/perf.initial*100).toFixed(2)+'%':'—';
+  const loanReady=result.loanReady&&!result.errors.length;
+  const ratio=loanReady?result.ratio:null;
+  const number=value=>Number.isFinite(value)?value.toLocaleString('zh-TW',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
+  $('overviewCurrency').textContent=policy.currency;
+  $('loanCurrency').textContent=policy.currency;
+  accountValue.textContent=number(result.value);
+  fitAccountValue();
+  $('initialSummary').textContent=perf.initial>0?'初始投入 '+amount(perf.initial):'初始投入待填';
+  $('performanceWithout').textContent=rate(perf.without);
+  $('performanceWith').textContent=rate(perf.withIncome);
+  $('gainWithout').textContent=amount(perf.without);
+  $('gainWith').textContent=amount(perf.withIncome);
+  $('overviewDistributions').textContent=amount(perf.distributions);
+  $('distributionRate').textContent=perf.initial>0?'占初始投入 '+rate(perf.distributions):'';
+  $('overviewPrincipal').textContent=number(loanReady?result.principal:NaN);
+  $('overviewInterest').textContent=number(loanReady?result.interest:NaN);
+  $('overviewRatio').textContent=Number.isFinite(ratio)?ratio.toFixed(2)+'%':'—';
+  $('maintenanceCard').dataset.level=Number.isFinite(ratio)?maintenanceLevel(ratio):'';
+}
+function renderCapital(policy,result){
+  renderFundTransfer(policy);
+  $('capitalCurrency').textContent='（'+policy.currency+'）';
+  $('pendingTransferValue').textContent=money(pendingTransferValue(policy),policy.currency);
+  $('transferGain').textContent=money((policy.transfers||[]).reduce((sum,event)=>sum+event.realized,0),policy.currency);
+  const flows=policy.capitalFlows||[];
+  $('capitalFlowList').replaceChildren(...[...flows].sort((a,b)=>b.date.localeCompare(a.date)).map(flow=>{
+    const li=document.createElement('li');
+    li.textContent=[flow.date,flowLabels[flow.type],money(flow.amount,policy.currency)].join('｜');
+    return li;
+  }));
+  const {initial,withIncome}=policyPerformance(policy,result);
+  const ready=Number.isFinite(withIncome);
+  $('policyProfit').textContent=ready?money(withIncome,policy.currency)+'（'+(withIncome/initial*100).toFixed(2)+'%）':'—';
+  $('policyProfitNote').textContent=ready?'現值加上配息與提款，再扣除初始投入及加碼。報酬率以初始投入為分母。':
+    initial>0?'請補齊估值資料。':'填入保單初始投入總金額後顯示。';
+}
+$('reloadFeed').onclick=()=>{
+  policies[selected].autoNav=true;
+  scheduleSave();
+  updatePublicNav(true);
+  refreshMarketFx();
+};
+$('updateAllPolicies').onclick=()=>{
+  updateAllPolicies();
+  refreshMarketFx();
+};
+document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='visible'){
+    updatePublicNav(false,true);
+    refreshMarketFx();
+  }
+});
+const simulator=createPolicySimulator($('simulation'),()=>{
+  const current=policies[selected];
+  const snapshot=clone(current);
+  applyLiveQuotes(snapshot,false);
+  const balance=calculate(snapshot);
+  const cash=Number(snapshot.cash)+pendingTransferValue(snapshot);
+  const unverified=snapshot.verified!=='yes'&&snapshot.liquidation!=='';
+  return {
+    label:[snapshot.client, snapshot.insurer, snapshot.product, '借款試算截止日 '+snapshot.asOf,
+      unverified?'帶入的扣抵風險門檻待核對條款':''].filter(Boolean).join('｜'),
+    currency:snapshot.currency, principal:balance.loanReady?balance.principal:'',
+    interest:balance.loanReady?balance.interest:'', cash,
+    target:snapshot.liquidation,
+    funds:snapshot.funds.map(f=>({name:f.name,currency:f.ccy,units:f.units,nav:f.nav,fx:f.fx,
+      dates:'淨值日期 '+(f.navDate||'未填')+'｜匯率日期 '+(f.fxDate||'未填')}))
+  };
+});
+function openFundTransferFromLink(){
+  if(location.hash!=='#fundTransfer')return;
+  switchTab('holdings');
+  const panel=$('fundTransfer');
+  panel.focus({preventScroll:true});
+  panel.scrollIntoView({block:'start'});
+}
+window.addEventListener('hashchange',openFundTransferFromLink);
+initState().then(()=>{
+  openFundTransferFromLink();
+  refreshMarketFx();
+  setInterval(()=>{
+    if(document.visibilityState==='visible')refreshMarketFx();
+  },30*60*1000);
+});
+window.policyPrototype={calculate,example,imported,handlePhotoFiles,mergeRecognizedIntoPolicy,policies:()=>policies,pending:()=>pendingImport?[pendingImport]:[],commitPendingImport};
+</script></body></html>
