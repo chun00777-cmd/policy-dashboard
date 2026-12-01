@@ -5,8 +5,8 @@ interface FundDef {
   code: string;
   name: string;
   currency: "TWD" | "USD";
-  source: "MoneyDJ" | "投信投顧公會";
-  kind: "moneydj-offshore" | "moneydj-domestic" | "sitca";
+  source: "MoneyDJ";
+  kind: "moneydj-offshore" | "moneydj-domestic";
   source_id: string;
   source_url: string;
 }
@@ -39,11 +39,13 @@ interface DailyFeed {
   last_attempt: string;
 }
 
-const SITCA_URL = "https://www.sitca.org.tw/ROC/Industry/IN2106.aspx?pid=IN2213_02";
-const BLOB_KEY = "daily-nav-feed-v1";
+const BLOB_KEY = "daily-nav-feed-v2";
 const CACHE_TTL_MS = 15 * 60 * 1000;
 const USER_AGENT =
   "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36";
+
+const mdjDomestic = (id: string) => `https://www.moneydj.com/funddj/ya/yp010000.djhtm?a=${id}`;
+const mdjOffshore = (id: string) => `https://www.moneydj.com/funddj/yp/yp011001.djhtm?a=${id}`;
 
 const FUND_CATALOG: FundDef[] = [
   {
@@ -53,34 +55,34 @@ const FUND_CATALOG: FundDef[] = [
     source: "MoneyDJ",
     kind: "moneydj-offshore",
     source_id: "albt8",
-    source_url: "https://www.moneydj.com/funddj/yp/yp011001.djhtm?a=albt8",
+    source_url: mdjOffshore("albt8"),
   },
   {
     code: "AZ006",
     name: "安聯台灣科技基金",
     currency: "TWD",
-    source: "投信投顧公會",
-    kind: "sitca",
-    source_id: "T3604Y",
-    source_url: SITCA_URL,
+    source: "MoneyDJ",
+    kind: "moneydj-domestic",
+    source_id: "ACDD04",
+    source_url: mdjDomestic("ACDD04"),
   },
   {
     code: "FH002",
     name: "復華全球物聯網科技基金－新臺幣",
     currency: "TWD",
-    source: "投信投顧公會",
-    kind: "sitca",
-    source_id: "T2294A",
-    source_url: SITCA_URL,
+    source: "MoneyDJ",
+    kind: "moneydj-domestic",
+    source_id: "ACFH67",
+    source_url: mdjDomestic("ACFH67"),
   },
   {
     code: "FH004",
     name: "復華亞太神龍科技基金－新臺幣",
     currency: "TWD",
-    source: "投信投顧公會",
-    kind: "sitca",
-    source_id: "T2298A",
-    source_url: SITCA_URL,
+    source: "MoneyDJ",
+    kind: "moneydj-domestic",
+    source_id: "ACFH73",
+    source_url: mdjDomestic("ACFH73"),
   },
   {
     code: "JF048",
@@ -89,25 +91,25 @@ const FUND_CATALOG: FundDef[] = [
     source: "MoneyDJ",
     kind: "moneydj-offshore",
     source_id: "jfz11",
-    source_url: "https://www.moneydj.com/funddj/yp/yp011001.djhtm?a=jfz11",
+    source_url: mdjOffshore("jfz11"),
   },
   {
     code: "NZ001",
     name: "野村優質基金－累積類型新臺幣計價",
     currency: "TWD",
-    source: "投信投顧公會",
-    kind: "sitca",
-    source_id: "T3201Y",
-    source_url: SITCA_URL,
+    source: "MoneyDJ",
+    kind: "moneydj-domestic",
+    source_id: "ACIC01",
+    source_url: mdjDomestic("ACIC01"),
   },
   {
     code: "NZ011",
     name: "野村中小基金－累積類型",
     currency: "TWD",
-    source: "投信投顧公會",
-    kind: "sitca",
-    source_id: "T3207Y",
-    source_url: SITCA_URL,
+    source: "MoneyDJ",
+    kind: "moneydj-domestic",
+    source_id: "ACIC08",
+    source_url: mdjDomestic("ACIC08"),
   },
   {
     code: "TF6S",
@@ -116,16 +118,16 @@ const FUND_CATALOG: FundDef[] = [
     source: "MoneyDJ",
     kind: "moneydj-offshore",
     source_id: "albt8",
-    source_url: "https://www.moneydj.com/funddj/yp/yp011001.djhtm?a=albt8",
+    source_url: mdjOffshore("albt8"),
   },
   {
     code: "TFCN",
     name: "景順潛力基金累積型新台幣",
     currency: "TWD",
-    source: "投信投顧公會",
-    kind: "sitca",
-    source_id: "T0601Y",
-    source_url: SITCA_URL,
+    source: "MoneyDJ",
+    kind: "moneydj-domestic",
+    source_id: "ACCS02",
+    source_url: mdjDomestic("ACCS02"),
   },
   {
     code: "TFD8",
@@ -134,25 +136,25 @@ const FUND_CATALOG: FundDef[] = [
     source: "MoneyDJ",
     kind: "moneydj-domestic",
     source_id: "ACCP16",
-    source_url: "https://www.moneydj.com/funddj/ya/yp010000.djhtm?a=ACCP16",
+    source_url: mdjDomestic("ACCP16"),
   },
   {
     code: "TFGQ",
     name: "野村中小基金－累積類型",
     currency: "TWD",
-    source: "投信投顧公會",
-    kind: "sitca",
-    source_id: "T3207Y",
-    source_url: SITCA_URL,
+    source: "MoneyDJ",
+    kind: "moneydj-domestic",
+    source_id: "ACIC08",
+    source_url: mdjDomestic("ACIC08"),
   },
   {
     code: "TFMS",
     name: "施羅德台灣樂活中小基金-A類型",
     currency: "TWD",
-    source: "投信投顧公會",
-    kind: "sitca",
-    source_id: "T4209Y",
-    source_url: SITCA_URL,
+    source: "MoneyDJ",
+    kind: "moneydj-domestic",
+    source_id: "ACES10",
+    source_url: mdjDomestic("ACES10"),
   },
   {
     code: "TFU6",
@@ -161,16 +163,16 @@ const FUND_CATALOG: FundDef[] = [
     source: "MoneyDJ",
     kind: "moneydj-offshore",
     source_id: "albt8",
-    source_url: "https://www.moneydj.com/funddj/yp/yp011001.djhtm?a=albt8",
+    source_url: mdjOffshore("albt8"),
   },
   {
     code: "UP003",
     name: "統一奔騰基金",
     currency: "TWD",
-    source: "投信投顧公會",
-    kind: "sitca",
-    source_id: "T0910Y",
-    source_url: SITCA_URL,
+    source: "MoneyDJ",
+    kind: "moneydj-domestic",
+    source_id: "ACPS10",
+    source_url: mdjDomestic("ACPS10"),
   },
   {
     code: "USDEQ4020",
@@ -179,7 +181,7 @@ const FUND_CATALOG: FundDef[] = [
     source: "MoneyDJ",
     kind: "moneydj-offshore",
     source_id: "shzt9",
-    source_url: "https://www.moneydj.com/funddj/yp/yp011001.djhtm?a=shzt9",
+    source_url: mdjOffshore("shzt9"),
   },
   {
     code: "USDEQ5220",
@@ -188,7 +190,7 @@ const FUND_CATALOG: FundDef[] = [
     source: "MoneyDJ",
     kind: "moneydj-offshore",
     source_id: "tlzf9",
-    source_url: "https://www.moneydj.com/funddj/yp/yp011001.djhtm?a=tlzf9",
+    source_url: mdjOffshore("tlzf9"),
   },
   {
     code: "USDEQ6330",
@@ -197,7 +199,7 @@ const FUND_CATALOG: FundDef[] = [
     source: "MoneyDJ",
     kind: "moneydj-offshore",
     source_id: "albt8",
-    source_url: "https://www.moneydj.com/funddj/yp/yp011001.djhtm?a=albt8",
+    source_url: mdjOffshore("albt8"),
   },
 ];
 
@@ -237,16 +239,6 @@ function taipeiDateShift(daysBack: number): string {
   }).format(d);
 }
 
-function recentTaipeiWeekdays(count: number): string[] {
-  const dates: string[] = [];
-  for (let i = 0; dates.length < count && i < 14; i++) {
-    const iso = taipeiDateShift(i);
-    const day = new Date(`${iso}T12:00:00Z`).getUTCDay();
-    if (day !== 0 && day !== 6) dates.push(iso);
-  }
-  return dates;
-}
-
 function openNavStore(context: Context) {
   if (context.deploy?.context === "production") {
     return getStore({ name: "policy-dashboard-nav-prod", consistency: "strong" });
@@ -282,7 +274,7 @@ async function fetchMoneyDjOffshore(sourceId: string): Promise<{ nav_date: strin
 }
 
 async function fetchMoneyDjDomestic(sourceId: string): Promise<{ nav_date: string; nav: number }> {
-  const url = `https://www.moneydj.com/funddj/ya/yp010000.djhtm?a=${encodeURIComponent(sourceId)}`;
+  const url = mdjDomestic(sourceId);
   const res = await fetch(url, {
     headers: { "user-agent": USER_AGENT },
     signal: AbortSignal.timeout(10_000),
@@ -304,71 +296,6 @@ async function fetchMoneyDjDomestic(sourceId: string): Promise<{ nav_date: strin
   return { nav_date: `${match[1]}-${match[2]}-${match[3]}`, nav };
 }
 
-async function fetchSitcaQuotes(
-  neededIds: Set<string>
-): Promise<Map<string, { nav_date: string; nav: number }>> {
-  const found = new Map<string, { nav_date: string; nav: number }>();
-  if (!neededIds.size) return found;
-
-  const initRes = await fetch(SITCA_URL, {
-    headers: { "user-agent": USER_AGENT },
-    signal: AbortSignal.timeout(10_000),
-  });
-  if (!initRes.ok) throw new Error(`SITCA 初始頁 HTTP ${initRes.status}`);
-  const initHtml = await initRes.text();
-
-  const hidden = new Map<string, string>();
-  for (const m of initHtml.matchAll(/<input[^>]+name="([^"]+)"[^>]*value="([^"]*)"/gi)) {
-    hidden.set(m[1], m[2]);
-  }
-  const viewState = hidden.get("__VIEWSTATE") || "";
-  const viewStateGen = hidden.get("__VIEWSTATEGENERATOR") || "";
-  const eventValidation = hidden.get("__EVENTVALIDATION") || "";
-  if (!viewState) throw new Error("無法取得 SITCA 查詢表單狀態");
-
-  for (const iso of recentTaipeiWeekdays(5)) {
-    if (found.size >= neededIds.size) break;
-    const qDate = iso.replace(/-/g, "");
-    const form = new URLSearchParams({
-      __VIEWSTATE: viewState,
-      __VIEWSTATEGENERATOR: viewStateGen,
-      __EVENTVALIDATION: eventValidation,
-      "ctl00$ContentPlaceHolder1$txtQ_Date": qDate,
-      "ctl00$ContentPlaceHolder1$ddlQ_Comid": "",
-      "ctl00$ContentPlaceHolder1$BtnQuery": "查詢",
-    });
-    const res = await fetch(SITCA_URL, {
-      method: "POST",
-      headers: {
-        "user-agent": USER_AGENT,
-        "content-type": "application/x-www-form-urlencoded",
-      },
-      body: form.toString(),
-      signal: AbortSignal.timeout(12_000),
-    });
-    if (!res.ok) continue;
-    const html = await res.text();
-    if (html.length < 20_000) continue;
-
-    for (const sid of neededIds) {
-      if (found.has(sid)) continue;
-      const escaped = sid.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      const re = new RegExp(
-        `${escaped}<\\/td>\\s*<td[^>]*>[^<]*<\\/td>\\s*<td[^>]*>[^<]*<\\/td>\\s*<td[^>]*>[^<]*<\\/td>\\s*<td[^>]*>\\s*([0-9,.]+)\\s*<\\/td>`,
-        "i"
-      );
-      const m = html.match(re);
-      if (m) {
-        const nav = Number(m[1].replace(/,/g, ""));
-        if (Number.isFinite(nav) && nav > 0) {
-          found.set(sid, { nav_date: iso, nav });
-        }
-      }
-    }
-  }
-  return found;
-}
-
 async function buildFreshFeed(previous: DailyFeed | null): Promise<DailyFeed> {
   const nowIso = taipeiNowIso();
   const prevByCode = new Map<string, NavQuote>(
@@ -380,25 +307,17 @@ async function buildFreshFeed(previous: DailyFeed | null): Promise<DailyFeed> {
       FUND_CATALOG.filter((f) => f.kind === "moneydj-offshore").map((f) => f.source_id)
     ),
   ];
-  const domesticMdjIds = [
+  const domesticIds = [
     ...new Set(
       FUND_CATALOG.filter((f) => f.kind === "moneydj-domestic").map((f) => f.source_id)
     ),
   ];
-  const sitcaIds = new Set(
-    FUND_CATALOG.filter((f) => f.kind === "sitca").map((f) => f.source_id)
-  );
 
   const offshoreResults = new Map<string, { nav_date: string; nav: number }>();
-  const domesticMdjResults = new Map<string, { nav_date: string; nav: number }>();
+  const domesticResults = new Map<string, { nav_date: string; nav: number }>();
   const sourceErrors = new Map<string, string>();
 
-  const [sitcaSettled] = await Promise.all([
-    fetchSitcaQuotes(sitcaIds).catch((err) => {
-      const msg = err instanceof Error ? err.message : String(err);
-      for (const sid of sitcaIds) sourceErrors.set(`sitca:${sid}`, msg);
-      return new Map<string, { nav_date: string; nav: number }>();
-    }),
+  await Promise.all([
     ...offshoreIds.map(async (sid) => {
       try {
         offshoreResults.set(sid, await fetchMoneyDjOffshore(sid));
@@ -409,9 +328,9 @@ async function buildFreshFeed(previous: DailyFeed | null): Promise<DailyFeed> {
         );
       }
     }),
-    ...domesticMdjIds.map(async (sid) => {
+    ...domesticIds.map(async (sid) => {
       try {
-        domesticMdjResults.set(sid, await fetchMoneyDjDomestic(sid));
+        domesticResults.set(sid, await fetchMoneyDjDomestic(sid));
       } catch (err) {
         sourceErrors.set(
           `moneydj-domestic:${sid}`,
@@ -430,10 +349,10 @@ async function buildFreshFeed(previous: DailyFeed | null): Promise<DailyFeed> {
 
   for (const def of FUND_CATALOG) {
     registered[def.code] = def.currency;
-    let fresh: { nav_date: string; nav: number } | undefined;
-    if (def.kind === "moneydj-offshore") fresh = offshoreResults.get(def.source_id);
-    else if (def.kind === "moneydj-domestic") fresh = domesticMdjResults.get(def.source_id);
-    else fresh = sitcaSettled.get(def.source_id);
+    const fresh =
+      def.kind === "moneydj-offshore"
+        ? offshoreResults.get(def.source_id)
+        : domesticResults.get(def.source_id);
 
     const prev = prevByCode.get(def.code);
     if (fresh) {
