@@ -2244,13 +2244,18 @@ function loadCapital(policy){
   dateControls.get(input)();
 }
 function policyPerformance(policy,result){
-  const initial=policy.initialInvestment;
+  const rawInitial=policy.initialInvestment;
+  const parsedInitial=rawInitial===''||rawInitial==null?NaN:Number(rawInitial);
+  const hasExplicitInitial=Number.isFinite(parsedInitial)&&parsedInitial>0;
+  const fallbackCost=!result.errors.length&&Number.isFinite(result.cost)&&result.cost>0?result.cost:NaN;
+  const basis=hasExplicitInitial?parsedInitial:fallbackCost;
+  const basisSource=hasExplicitInitial?'initial':(Number.isFinite(fallbackCost)?'cost':null);
   const flows=(policy.capitalFlows||[]).filter(flow=>flow.date<=policy.asOf);
   const total=type=>flows.filter(flow=>flow.type===type).reduce((sum,flow)=>sum+flow.amount,0);
-  const distributions=Number(policy.distributions)+total('distribution');
-  const ready=Number.isFinite(initial)&&initial>0&&!result.errors.length;
-  const without=ready?result.value+total('withdrawal')-initial-total('contribution'):NaN;
-  return {initial,distributions,without,withIncome:without+distributions};
+  const distributions=(Number(policy.distributions)||0)+total('distribution');
+  const ready=Number.isFinite(basis)&&basis>0&&!result.errors.length;
+  const without=ready?(hasExplicitInitial?result.value+total('withdrawal')-basis-total('contribution'):result.value-basis):NaN;
+  return {initial:basis,basisSource,distributions,without,withIncome:without+distributions};
 }
 function maintenanceLevel(value){
   return value<=30?'low':value<66?'medium':'high';
@@ -2278,13 +2283,13 @@ function renderPerformance(policy,result){
   $('loanCurrency').textContent=policy.currency;
   accountValue.textContent=number(result.value);
   fitAccountValue();
-  $('initialSummary').textContent=perf.initial>0?'初始投入 '+amount(perf.initial):'初始投入待填';
+  $('initialSummary').textContent=perf.basisSource==='initial'?'初始投入 '+amount(perf.initial):(perf.basisSource==='cost'?'依持倉成本估算 '+amount(perf.initial)+'（可於「基金與資料」填寫初始投入）':'初始投入待填');
   $('performanceWithout').textContent=rate(perf.without);
   $('performanceWith').textContent=rate(perf.withIncome);
   $('gainWithout').textContent=amount(perf.without);
   $('gainWith').textContent=amount(perf.withIncome);
   $('overviewDistributions').textContent=amount(perf.distributions);
-  $('distributionRate').textContent=perf.initial>0?'占初始投入 '+rate(perf.distributions):'';
+  $('distributionRate').textContent=perf.initial>0?(perf.basisSource==='initial'?'占初始投入 ':'占持倉成本 ')+rate(perf.distributions):'';
   $('overviewPrincipal').textContent=number(loanReady?result.principal:NaN);
   $('overviewInterest').textContent=number(loanReady?result.interest:NaN);
   $('overviewRatio').textContent=Number.isFinite(ratio)?ratio.toFixed(2)+'%':'—';
@@ -2301,11 +2306,11 @@ function renderCapital(policy,result){
     li.textContent=[flow.date,flowLabels[flow.type],money(flow.amount,policy.currency)].join('｜');
     return li;
   }));
-  const {initial,withIncome}=policyPerformance(policy,result);
+  const {initial,basisSource,withIncome}=policyPerformance(policy,result);
   const ready=Number.isFinite(withIncome);
   $('policyProfit').textContent=ready?money(withIncome,policy.currency)+'（'+(withIncome/initial*100).toFixed(2)+'%）':'—';
-  $('policyProfitNote').textContent=ready?'現值加上配息與提款，再扣除初始投入及加碼。報酬率以初始投入為分母。':
-    initial>0?'請補齊估值資料。':'填入保單初始投入總金額後顯示。';
+  $('policyProfitNote').textContent=ready?(basisSource==='initial'?'現值加上配息與提款，再扣除初始投入及加碼。報酬率以初始投入為分母。':'尚未填寫初始投入，暫以各檔基金持倉成本合計估算（填入上方「保單初始投入總金額」後將改以初始投入計算）。'):
+    initial>0?'請補齊估值資料。':'填入保單初始投入總金額或基金成本後顯示。';
 }
 $('reloadFeed').onclick=()=>{
   policies[selected].autoNav=true;
