@@ -492,6 +492,7 @@ async function initState(){
   if(applied&&source==='local')scheduleSave();
   if(!state)setSaveStatus('尚未儲存；按「儲存變更」保留目前資料');
   $('updateAllPolicies').disabled=false;
+  updatePublicNav(false,true);
 }
 if($('connectSyncBtn'))$('connectSyncBtn').onclick=()=>connectAndSync(true);
 if($('syncPasswordInput'))$('syncPasswordInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();connectAndSync(true);}});
@@ -1138,7 +1139,7 @@ async function updateAllPolicies(){
   try{
     if(dirty||saveInFlight){
       const before=await saveNow();
-      if(before.saved!=='server'){
+      if(!before.saved){
         status.textContent='請先成功儲存目前的變更，再更新所有保單。';
         return;
       }
@@ -1158,7 +1159,7 @@ async function updateAllPolicies(){
     const incomplete=funds.some(f=>!quoteFor(f)||quoteFor(f).nav_date<f.navDate)||
       Object.values(dailyFeed.runs||{}).some(run=>run.errors?.some(entry=>tracked.has(entry.code)));
     const summary=`已檢查 ${policies.length} 張，更新 ${result.changed} 張。`;
-    if(result.changed&&(await saveNow()).saved!=='server'){
+    if(result.changed&&!(await saveNow()).saved){
       status.textContent=summary+' 儲存未完成，請重試儲存。';
     }else{
       status.textContent=summary+(incomplete?' 部分持倉沿用原估值。':'');
